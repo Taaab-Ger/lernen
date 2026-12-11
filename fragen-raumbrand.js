@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Flüssige oder flüssig werdende Stoffe",
   nah:"Feste Stoffe, die beim Brand schmelzen, einschließlich Speisefette",
   falsch:"Gase und unter Druck verflüssigte Gase",
+  begriffe:["B = flüssige|flüssig werdende Stoffe"],
   quelle:"VL RB 1, F. 10–30 (DIN EN 2)"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Pflanzenöl F, Motoröl B",
   nah:"Pflanzenöl F, Motoröl ebenfalls F",
   falsch:"Pflanzenöl B, Motoröl D",
+  begriffe:["Pflanzenöl = Brandklasse F","Motoröl = Brandklasse B"],
   quelle:"VL RB 1, F. 10–30, F. 38"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Brennstoff, Sauerstoff und Zündenergie",
   nah:"Brennstoff, Sauerstoff und Wärmeleitung im Bauteil",
   falsch:"Brennstoff, Stickstoff und Umgebungsdruck",
+  begriffe:["Brennstoff","Sauerstoff","Zündenergie","zeitlich zusammentreffen"],
   quelle:"VL RB 1, F. 5"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"bis etwa 4–5 Vol.-% Sauerstoff",
   nah:"bis etwa 10 Vol.-% Sauerstoff",
   falsch:"bis etwa 17 Vol.-% Sauerstoff",
+  begriffe:["unter 5 Vol.-%","Gasen","Dämpfen","10 Vol.-%"],
   quelle:"VL RB 1, F. 44–45"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"28,96 g/mol",
   nah:"32,0 g/mol",
   falsch:"18,0 g/mol",
+  begriffe:["Luftvergleichszahl"],
   quelle:"VL RB 1, F. 24–25"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"nach unten, die Luftvergleichszahl beträgt 2,00",
   nah:"nach unten, die Luftvergleichszahl beträgt 0,97",
   falsch:"nach oben, Butan ist leichter als Luft",
+  begriffe:["58 g/mol","nach unten"],
   quelle:"VL RB 1, F. 24–25"
 },
 {
@@ -63,6 +69,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Beide steigen nach oben; CO ist mit 0,97 fast so schwer wie Luft",
   nah:"Beide steigen nach oben; CO ist mit 0,62 deutlich leichter als Luft",
   falsch:"Beide sinken zu Boden, da sie schwerer als Luft sind",
+  begriffe:["Molmasse","nach oben","Dichte von Luft","gleichmäßig"],
   quelle:"VL RB 1, F. 24–25"
 },
 
@@ -74,6 +81,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"CO₂ wird reduziert und wirkt als Sauerstofflieferant, der Brand wird angefacht",
   nah:"CO₂ wirkt erstickend, bildet aber giftiges Kohlenstoffmonoxid",
   falsch:"CO₂ reagiert nicht und ist deshalb das Löschmittel der Wahl für Metallbrände",
+  begriffe:["sondern als Sauerstofflieferant"],
   quelle:"VL RB 1, F. 27; VL RB 5, F. 47, 52"
 },
 {
@@ -83,6 +91,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"z = m + x/4 − y/2",
   nah:"z = m + x/2 − y/4",
   falsch:"z = m + x + y",
+  begriffe:[],
   quelle:"VL RB 1, F. 20–23"
 },
 {
@@ -92,6 +101,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"c<sub>st</sub> = 100 / (1 + z/0,21)",
   nah:"c<sub>st</sub> = 100 / (1 + 0,21/z)",
   falsch:"c<sub>st</sub> = 100 · z · 0,21",
+  begriffe:["Beispiel Isopropanol"],
   quelle:"VL RB 1, F. 20–23"
 },
 {
@@ -101,6 +111,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"UEG = 0,55 · c<sub>st</sub> und OEG = 3,50 · c<sub>st</sub>",
   nah:"UEG = 0,35 · c<sub>st</sub> und OEG = 5,50 · c<sub>st</sub>",
   falsch:"UEG = c<sub>st</sub> − 1 Vol.-% und OEG = c<sub>st</sub> + 1 Vol.-%",
+  begriffe:[],
   quelle:"VL RB 1, F. 20–23"
 },
 {
@@ -110,6 +121,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die feinen Tröpfchen verdampfen bereits über der Fettoberfläche, es gibt keinen Siedeverzug im Fett",
   nah:"Der Nebel kühlt das Fett so schnell unter 100 °C ab, dass kein Wasser mehr verdampfen kann",
   falsch:"Wassernebel enthält Netzmittel, die das Wasser schwerer als Fett machen",
+  begriffe:["Fettexplosion mit Wasser","Wassernebel","verdrängt den Sauerstoff"],
   quelle:"VL RB 1, F. 31; VL RB 5, F. 11, 37"
 },
 {
@@ -119,6 +131,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Nach dem C:H-Verhältnis bzw. dem Sauerstoffanteil in Massen-%; Halogenverbindungen brennen immer leuchtend",
   nah:"Nach dem C:H-Verhältnis bzw. dem Sauerstoffanteil in Volumen-%; Halogenverbindungen brennen immer nichtleuchtend",
   falsch:"Nach der Molmasse: Stoffe über 50 g/mol brennen rußend, darunter nichtleuchtend",
+  begriffe:["C-H-Verbindungen","C-H-O-Verbindungen","Halogenhaltige Stoffe"],
   quelle:"VL RB 1, F. 39–41"
 },
 {
@@ -128,6 +141,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ethanol leuchtend, Isopropanol leuchtend und (knapp) rußend",
   nah:"Ethanol nichtleuchtend (blau), Isopropanol leuchtend",
   falsch:"Beide verbrennen mit nichtleuchtender blauer Flamme ohne Rußbildung",
+  begriffe:["Ethanol","Isopropanol","Sauerstoffanteil","leuchtend","nicht rußend","rußend"],
   quelle:"VL RB 1, F. 39–41"
 },
 {
@@ -137,6 +151,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"leuchtend und stark rußend, da C : H = 1 : 0,8",
   nah:"leuchtend, aber nicht rußend, da C : H = 1 : 3",
   falsch:"mit nichtleuchtender blauer Flamme, da der Sauerstoffanteil über 35 % liegt",
+  begriffe:["Naphthalin","kohlenstoffreich","leuchtend","stark rußend","Aromaten"],
   quelle:"VL RB 1, F. 39–41"
 },
 
@@ -148,6 +163,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Entstehungsphase (Zündung, Schwelbrand) und voll entwickelter Brand (Ausbreitung mit Flashover/Vollbrand, Abkühlphase)",
   nah:"Zündphase, Flashover, Backdraft und Abkühlphase",
   falsch:"Nur zwei Phasen: Brandausbruch und Löschangriff",
+  begriffe:["1. Entstehungsphase","2. Voll entwickelter Brand","Flashover","Vollbrand"],
   quelle:"VL RB 2, F. 22, 25–33"
 },
 {
@@ -157,6 +173,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Brandlastkontrolliert: Sauerstoff im Überschuss, das Brandgut bestimmt den Verlauf. Ventilationskontrolliert: Sauerstoff ist knapp, der Luftstrom bestimmt den Verlauf",
   nah:"Brandlastkontrolliert: der Luftstrom bestimmt den Verlauf. Ventilationskontrolliert: das Brandgut bestimmt den Verlauf",
   falsch:"Brandlastkontrolliert heißt, der Brand wird durch die Feuerwehr begrenzt, ventilationskontrolliert durch die Rauchabzugsanlage",
+  begriffe:["Brandlastkontrolliert","Menge","Anordnung des Brandguts","Ventilationskontrolliert","Volumenstrom der einströmenden Luft"],
   quelle:"VL RB 2, F. 23, 33–34"
 },
 {
@@ -166,6 +183,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"T ≥ 600 °C unter der Decke, Wärmestromdichte am Boden ≥ 20 kW/m² und eine raumabhängige Mindestabbrandrate",
   nah:"T ≥ 300 °C unter der Decke, Wärmestromdichte am Boden ≥ 10 kW/m² und eine raumabhängige Mindestabbrandrate",
   falsch:"Sauerstoffgehalt unter 5 Vol.-% und eine plötzlich geöffnete Tür",
+  begriffe:["q̇ ≥ 20 kW/m²","raumabhängige Mindestabbrandrate"],
   quelle:"VL RB 2, F. 31; VL RB 1, F. 7"
 },
 {
@@ -175,6 +193,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"ca. 30,1 MJ (13,1 MJ je kg verbrauchtem Sauerstoff)",
   nah:"ca. 30,1 kJ (13,1 kJ je kg verbrauchtem Sauerstoff)",
   falsch:"ca. 2,3 MJ, da je kg Sauerstoff 1 MJ frei wird",
+  begriffe:["Thornton/Huggett"],
   quelle:"VL RB 2, F. 39"
 },
 {
@@ -184,6 +203,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"ca. 70,7 kW",
   nah:"ca. 155 kW",
   falsch:"ca. 7,1 kW",
+  begriffe:[],
   quelle:"VL RB 2, F. 40–41"
 },
 {
@@ -193,6 +213,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"In Raum A; in Raum B ist sie um ca. 29,3 % kleiner",
   nah:"In Raum A; in Raum B ist sie um ca. 50 % kleiner",
   falsch:"In beiden Räumen gleich groß, da die Öffnungsflächen identisch sind",
+  begriffe:["Ventilationsfaktor"],
   quelle:"VL RB 2, F. 42–43"
 },
 
@@ -204,6 +225,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"ca. 2 700 kW (2,7 MW)",
   nah:"ca. 5,6 kW, da mit t = 8 min gerechnet wird",
   falsch:"ca. 480 kW, die Wärmefreisetzung wächst linear mit der Zeit",
+  begriffe:[],
   quelle:"VL RB 2, F. 46–48"
 },
 {
@@ -213,6 +235,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"ca. 50,3 m²",
   nah:"ca. 25,1 m², da sich der Brand nur halbkreisförmig ausbreitet",
   falsch:"ca. 4 m², der Radius entspricht der Brandfläche",
+  begriffe:[],
   quelle:"VL RB 2, F. 49–51"
 },
 {
@@ -222,6 +245,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Weil nur der konvektive Anteil Auftrieb erzeugt; ca. 30 % gehen als Strahlung ab",
   nah:"Weil etwa 30 % der Energie bereits durch die Pyrolyse verbraucht werden",
   falsch:"Weil Messgeräte systematisch 30 % zu hohe Werte anzeigen",
+  begriffe:["konvektiver Anteil|konvektive Anteil","Strahlung","70 %|70 Prozent"],
   quelle:"VL RB 2, F. 60–64"
 },
 {
@@ -231,6 +255,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Abbrandtiefe pro Zeit in mm/min; Fichte ca. 0,65 mm/min",
   nah:"Die Abbrandtiefe pro Zeit in cm/min; Fichte ca. 0,65 cm/min",
   falsch:"Der Masseverlust pro Zeit in kg/s; Fichte ca. 0,65 kg/s",
+  begriffe:["Abbrandgeschwindigkeit","mm/min"],
   quelle:"VL RB 2, F. 8–9; VL RB 4, F. 18"
 },
 {
@@ -240,6 +265,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Beständige Flamme, unbeständige (intermittierende) Flamme, Auftriebsplume",
   nah:"Unbeständige Flamme, beständige Flamme, Auftriebsplume",
   falsch:"Rauchschicht, neutrale Schicht, Frischluftschicht",
+  begriffe:["beständige (kontinuierliche) Flamme","unbeständige (intermittierende) Flamme","axialsymmetrischer Auftriebsplume","kegelförmiger Freistrahl"],
   quelle:"VL RB 2, F. 60–64"
 },
 
@@ -251,6 +277,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"CO, CO₂ und HCl, außerdem Cl₂ und Phosgen",
   nah:"CO, CO₂ und HCN, außerdem Cl₂ und Phosgen",
   falsch:"Nur CO₂ und Wasserdampf, da PVC vollständig verbrennt",
+  begriffe:["Grundsatz (Massenerhaltung)"],
   quelle:"VL RB 3, F. 5–10"
 },
 {
@@ -260,6 +287,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"HF, über das Zwischenprodukt Carbonylfluorid COF₂",
   nah:"HF, über das Zwischenprodukt Phosgen COCl₂",
   falsch:"Elementares Fluor F₂, das direkt aus dem Molekül abgespalten wird",
+  begriffe:["Carbonylfluorid COF₂"],
   quelle:"VL RB 3, F. 5–10"
 },
 {
@@ -269,6 +297,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"CO, CO₂, NO<sub>x</sub>, HCN und NH₃, wegen des Schwefels auch SO₂ und H₂S",
   nah:"CO, CO₂, NO<sub>x</sub> und HCN, aber keine schwefelhaltigen Gase",
   falsch:"CO, CO₂ und HCl, da Wolle chlorhaltig ist",
+  begriffe:["Kohlenstoffmonoxid|CO","Kohlendioxid|CO2","Stickoxide|NOx","Cyanwasserstoff|HCN|Blausäure","Ammoniak|NH3","Schwefeldioxid|SO2","Schwefelwasserstoff|H2S","Schwefel"],
   quelle:"VL RB 3, F. 5–10"
 },
 {
@@ -278,6 +307,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Benzol, Toluol und Styrol, daraus PAK und schließlich Ruß",
   nah:"Methan, Ethan und Propan, daraus PAK und schließlich Ruß",
   falsch:"Ausschließlich Kohlenstoffmonoxid und Kohlenstoffdioxid",
+  begriffe:["Einkern-Aromaten"],
   quelle:"VL RB 3, F. 11–18"
 },
 {
@@ -287,6 +317,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Naphthalin, Anthracen und Phenanthren",
   nah:"Benzol, Toluol und Styrol",
   falsch:"Methanol, Ethanol und Aceton",
+  begriffe:["Naphthalin","Anthracen","Phenanthren","Benzo(a)pyren"],
   quelle:"VL RB 3, F. 19–21"
 },
 
@@ -298,6 +329,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Hoher Rußgehalt, sehr brennstoffreicher und selbst brennbarer Rauch – Gefahr der Rauchgasdurchzündung",
   nah:"Hoher Rußgehalt bei einer bereits weitgehend vollständigen Verbrennung – der Brand klingt ab",
   falsch:"Überwiegend Wasserdampf, typisch für den Entstehungsbrand",
+  begriffe:["hohen Rußgehalt","damit selbst brennbar","Rauchgasdurchzündung","Weiß","Hellgrau","Dunkelgrau"],
   quelle:"VL RB 3, F. 25–28"
 },
 {
@@ -307,6 +339,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Pyrolysegase – hochgiftig und leicht entzündlich (Acrolein, Benzol, Styrol, Isocyanate, NO<sub>x</sub>)",
   nah:"Überwiegend Wasserdampf mit Beimengungen von Pyrolysegasen, wenig gefährlich",
   falsch:"Reiner Wasserdampf aus der Brandbekämpfung, ungefährlich",
+  begriffe:["Pyrolysegasen","leicht entzündlich","Acrolein","Benzol","Styrol","Isocyanate"],
   quelle:"VL RB 3, F. 25–28"
 },
 {
@@ -316,6 +349,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Als Ebene ohne Druckdifferenz zwischen der oberen Überdruck- und der unteren Unterdruckzone",
   nah:"Als Grenzfläche, an der die Rauchgase dieselbe Temperatur wie die Umgebungsluft haben",
   falsch:"Durch den Löschwassernebel, der die Rauchschicht nach unten drückt",
+  begriffe:["Überdruck","Unterdruckzone","gegenläufige Strömung","neutrale Schicht","Untergrenze der Rauchschicht"],
   quelle:"VL RB 3, F. 29–34"
 },
 {
@@ -325,6 +359,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Plötzliches Absinken kündigt einen Flashover an, Anheben zeigt wirkende Ventilation",
   nah:"Plötzliches Absinken zeigt wirkende Ventilation, Anheben kündigt einen Flashover an",
   falsch:"Aus der Lage der Schicht lässt sich nur die Raumhöhe, nicht der Brandverlauf ableiten",
+  begriffe:["Flashover","Ventilation","Schicht sinkt","Schicht hebt"],
   quelle:"VL RB 3, F. 29–34"
 },
 {
@@ -334,6 +369,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Wärmebildkamera, Prüfröhrchen und mobile Messgeräte (PID, IMS, Mehrgasmessgerät)",
   nah:"Wärmebildkamera, Prüfröhrchen und Gaschromatographie",
   falsch:"Massenspektrometrie, Ionenchromatographie und Infrarotspektroskopie",
+  begriffe:["Wärmebildkamera (WBK)","Prüfröhrchen","Mobile Messgeräte","Mehrgasmessgeräte","Teststreifen"],
   quelle:"VL RB 3, F. 24, 37–47"
 },
 {
@@ -343,6 +379,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Gaschromatographie, Massenspektrometrie (GC/MS) und Infrarotspektroskopie bzw. Ionenchromatographie",
   nah:"Gaschromatographie, Massenspektrometrie und Prüfröhrchen",
   falsch:"Wärmebildkamera, Photoionisationsdetektor und Spürpapier",
+  begriffe:["Gaschromatographie (GC)","Massenspektrometrie (MS)","GC/MS","Infrarotspektroskopie (IR)","Ionenchromatographie (IC)"],
   quelle:"VL RB 3, F. 24, 48–69"
 },
 {
@@ -352,6 +389,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Komponenten wechselwirken unterschiedlich stark mit der stationären Phase und verlassen die Säule nach ihrer jeweiligen Retentionszeit",
   nah:"Die Komponenten werden nach ihrer Molmasse getrennt und verlassen die Säule in der Reihenfolge steigender Masse",
   falsch:"Die Komponenten werden durch ein elektrisches Feld nach ihrer Ladung abgelenkt und auf einem Detektor abgebildet",
+  begriffe:["mobile Phase","stationären Phase","wechselwirken unterschiedlich stark","Retentionszeit","Detektor","Chromatogramm"],
   quelle:"VL RB 3, F. 48–52"
 },
 
@@ -363,6 +401,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Geformte oder ungeformte, organische oder anorganische Materialien, aus denen Bauteile und Bauprodukte hergestellt werden",
   nah:"Ausschließlich anorganische, nichtbrennbare Materialien, aus denen tragende Bauteile hergestellt werden",
   falsch:"Fertige Bauteile wie Wände, Decken und Stützen",
+  begriffe:["Baustoffe","Bauteile","Bauprodukte"],
   quelle:"VL RB 4, F. 4–5"
 },
 {
@@ -372,6 +411,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"A1/A2 nichtbrennbar, B1 schwerentflammbar, B2 normalentflammbar, B3 leichtentflammbar",
   nah:"A1/A2 nichtbrennbar, B1 normalentflammbar, B2 schwerentflammbar, B3 leichtentflammbar",
   falsch:"F 30 feuerhemmend, F 60 hochfeuerhemmend, F 90 feuerbeständig",
+  begriffe:["nichtbrennbar","schwerentflammbar","normalentflammbar","leichtentflammbar","Euroklassen"],
   quelle:"VL RB 4, F. 6–8"
 },
 {
@@ -381,6 +421,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Gute Wärmeleitung, starke Längenausdehnung und Festigkeitsverlust – ab ca. 800 °C keine Tragfähigkeit mehr",
   nah:"Gute Wärmeleitung, starke Längenausdehnung und Festigkeitsverlust – ab ca. 300 °C keine Tragfähigkeit mehr",
   falsch:"Stahl ist normalentflammbar (B2) und liefert einen erheblichen Beitrag zur Brandlast",
+  begriffe:["Starke Längenausdehnung","Festigkeitsverlust"],
   quelle:"VL RB 4, F. 10"
 },
 {
@@ -390,6 +431,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Natürliche Steine sind inhomogen und dehnen sich ungleichmäßig aus – es drohen Risse, Abplatzungen und Zerspringen",
   nah:"Natürliche Steine sind brennbar, künstliche Steine dagegen nichtbrennbar",
   falsch:"Künstliche Steine leiten die Wärme schlechter, weil sie gebrannt wurden",
+  begriffe:["Natürliche Steine","unterschiedlichen Mineralien","schlagartigen Einsturz","Künstliche Steine"],
   quelle:"VL RB 4, F. 11–12"
 },
 {
@@ -399,6 +441,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die verkohlte Außenschicht dämmt den Kern, der Abbrand ist langsam und berechenbar, der Restquerschnitt trägt weiter",
   nah:"Holz entzündet sich erst ab 800 °C und verliert darunter keine Festigkeit",
   falsch:"Holz leitet Wärme sehr gut und verteilt sie deshalb gleichmäßig im Bauteil",
+  begriffe:["Holzkohleschicht wirkt als Schutzmantel"],
   quelle:"VL RB 4, F. 18–19"
 },
 {
@@ -408,6 +451,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Thermoplaste (schmelzen, tropfen ab), Duroplaste (verkohlen ohne zu schmelzen) und Elastomere (weich, können abtropfen)",
   nah:"Thermoplaste (verkohlen ohne zu schmelzen), Duroplaste (schmelzen und tropfen ab) und Elastomere",
   falsch:"Polymere, Monomere und Oligomere",
+  begriffe:["Thermoplaste","Duroplaste","Elastomere"],
   quelle:"VL RB 4, F. 21–22"
 },
 {
@@ -417,6 +461,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"T − T₀ = 345 · lg(8·t + 1); nach 30 min ca. 842 °C",
   nah:"T − T₀ = 345 · lg(8·t + 1); nach 30 min ca. 1006 °C",
   falsch:"T − T₀ = 8 · lg(345·t + 1); nach 30 min ca. 345 °C",
+  begriffe:["842 °C|842 Grad","30 min|30 Minuten","DIN 4102","Brandofen","genormte Brandbeanspruchung"],
   quelle:"VL RB 4, F. 23–27"
 },
 {
@@ -426,6 +471,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Zeit in Minuten, die das Bauteil der ETK standhält: F 30 feuerhemmend, F 60 hochfeuerhemmend, F 90 feuerbeständig",
   nah:"Die Zeit in Minuten, die das Bauteil der ETK standhält: F 30 feuerbeständig, F 60 hochfeuerhemmend, F 90 feuerhemmend",
   falsch:"Die Temperatur in °C, bei der das Bauteil seine Tragfähigkeit verliert",
+  begriffe:["Feuerwiderstandsdauer","Tragfähigkeit","Raumabschluss","Wärmedämmung","feuerhemmend F 30","hochfeuerhemmend F 60","feuerbeständig F 90"],
   quelle:"VL RB 4, F. 23–27"
 },
 {
@@ -435,6 +481,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die ETK steigt stetig und fällt nie ab; der reale Brand hat Schwelphase, Flashover und Abklingphase und kann im Vollbrand über der ETK liegen",
   nah:"Die ETK steigt stetig und fällt nie ab; der reale Brand bleibt dabei immer unterhalb der ETK",
   falsch:"Die ETK bildet den realen Brandverlauf einschließlich Abklingphase möglichst genau nach",
+  begriffe:["stetig weiter","über der ETK","vergleichbare Prüfbeanspruchung"],
   quelle:"VL RB 4, F. 23–27"
 },
 {
@@ -444,6 +491,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Additive, reaktive, inhärenter Flammschutz und Coating",
   nah:"Additive, reaktive, katalytische und inhibierende Flammschutzmittel",
   falsch:"Halogenierte, phosphorhaltige, stickstoffhaltige und anorganische Flammschutzmittel",
+  begriffe:["Additive Flammschutzmittel","Zusatzstoffe beigemischt","Reaktive Flammschutzmittel","Inhärenter Flammschutz","Material selbst ist flammwidrig","Coating","Beschichtung"],
   quelle:"VL RB 4, F. 29–31"
 },
 {
@@ -453,6 +501,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Sie fangen in der Gasphase die H·- und OH·-Radikale ab und brechen damit die Radikalkette ab",
   nah:"Sie fangen in der kondensierten Phase die H·- und OH·-Radikale ab und bilden eine Kohleschicht",
   falsch:"Sie spalten Wasser ab und kühlen dadurch die Flamme",
+  begriffe:["OH·-Radikalen","in der Gasphase","Katalysator für den Kettenabbruch","Chlor","Bromverbindungen","Synergist","Antimontrioxid Sb₂O₃"],
   quelle:"VL RB 4, F. 33–37"
 },
 
@@ -464,6 +513,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Stoffe, die brennbare Stoffe passend zu ihrer Brandklasse und den Umfeldbedingungen löschen",
   nah:"Stoffe, die ausschließlich durch Entzug von Sauerstoff wirken",
   falsch:"Geräte, mit denen die Feuerwehr Wasser an die Brandstelle fördert",
+  begriffe:["Löschmittel","Brandklasse","vorherrschenden Umfeldbedingungen","Hauptlöschwirkung","Nebenlöschwirkungen"],
   quelle:"VL RB 5, F. 3–4"
 },
 {
@@ -473,6 +523,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Hauptlöschwirkung Kühlen, Nebenlöschwirkungen Ersticken und Zerteilen",
   nah:"Hauptlöschwirkung Ersticken, Nebenlöschwirkungen Kühlen und Zerteilen",
   falsch:"Hauptlöschwirkung Inhibition, Nebenlöschwirkung Kühlen",
+  begriffe:["Hauptlöschwirkung","größten Einfluss","Nebenlöschwirkung","Wasser","Kühlen","Ersticken","Zerteilen","Löschschaum"],
   quelle:"VL RB 5, F. 4"
 },
 {
@@ -482,6 +533,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Vorteil: stärkste Kühlwirkung (2257 kJ/kg, 4,2 kJ/(kg·K)); Nachteil: leitfähig, gefriert, ungeeignet für Metall- und Fettbrände",
   nah:"Vorteil: stärkste Erstickungswirkung; Nachteil: leitfähig, gefriert, ungeeignet für Metall- und Fettbrände",
   falsch:"Vorteil: universell für alle Brandklassen einsetzbar; Nachteil: sehr teuer in der Beschaffung",
+  begriffe:["Kühlwirkung","Verdampfungsenthalpie","Wärmekapazität","Oberflächenspannung","Wurfweite","A-Löschmittel","Gefrierpunkt","elektrisch leitfähig"],
   quelle:"VL RB 5, F. 7–8, 34, 51–56"
 },
 {
@@ -491,6 +543,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Vollstrahl, Sprühstrahl (0,5–1,5 mm), Wassernebel (0,05–0,5 mm) und Aerosol (unter 0,05 mm)",
   nah:"Vollstrahl, Sprühstrahl (5–15 mm), Wassernebel (0,5–5 mm) und Aerosol (unter 0,5 mm)",
   falsch:"Vollstrahl, Schwerschaum, Mittelschaum und Leichtschaum",
+  begriffe:["Vollstrahl","Sprühstrahl","Wassernebel","Aerosol"],
   quelle:"VL RB 5, F. 10–11, 35–38"
 },
 {
@@ -500,6 +553,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Amphiphil: hydrophile Kopfgruppe und hydrophober Alkylrest; sie stabilisieren die Lamellen und senken die Oberflächenspannung",
   nah:"Amphiphil: hydrophobe Kopfgruppe und hydrophiler Alkylrest; sie stabilisieren die Lamellen",
   falsch:"Tenside sind Gase, die beim Verschäumen in das Wasser eingeblasen werden",
+  begriffe:["Kopfgruppe","Alkylrest","Grenzfläche zweier Phasen","senken die Grenzflächenspannung","Mizellen","Schaumbildung","Doppelschicht","Polyederschaum"],
   quelle:"VL RB 5, F. 12, 16–17"
 },
 {
@@ -509,6 +563,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Schaumvolumen je Volumen Schaummittellösung: Schwerschaum bis 20, Mittelschaum bis 200, Leichtschaum darüber",
   nah:"Schaumvolumen je Volumen Schaummittellösung: Schwerschaum bis 200, Mittelschaum bis 2000, Leichtschaum darüber",
   falsch:"Der Anteil des Schaummittels im Wasser in Prozent",
+  begriffe:["Verschäumungszahl","Schwerschaum","Mittelschaum","Leichtschaum"],
   quelle:"VL RB 5, F. 18–19"
 },
 {
@@ -518,6 +573,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Zeit, nach der die Hälfte der Flüssigkeit aus dem Schaum abgelaufen ist – ein Maß für die Schaumbeständigkeit",
   nah:"Die Zeit, nach der sich das Schaumvolumen halbiert hat – ein Maß für die Verschäumungszahl",
   falsch:"Die Zeit, die das Schaummittel zum Mischen mit Wasser benötigt",
+  begriffe:["Wasserhalbzeit","Schaumbeständigkeit","Hälfte der Flüssigkeit"],
   quelle:"VL RB 5, F. 18–19"
 },
 {
@@ -527,6 +583,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Antikatalytisch durch heterogene Inhibition (Kettenabbruch am Pulverkorn, Wandeffekt)",
   nah:"Antikatalytisch durch homogene Inhibition in der Gasphase",
   falsch:"Durch Kühlung, da das Pulver auf der heißen Oberfläche verdampft",
+  begriffe:["„antikatalytisch“","heterogene Inhibition","Kettenabbruch (Wandeffekt)"],
   quelle:"VL RB 5, F. 22–23"
 },
 {
@@ -536,6 +593,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Zusätzlich zur Inhibition schmilzt es bei Glutbränden und bildet eine erstickende Sinterschicht",
   nah:"Zusätzlich zur Inhibition kühlt es Glutbrände durch Abspaltung von Kristallwasser",
   falsch:"Es wirkt ausschließlich erstickend und hat keine inhibierende Wirkung",
+  begriffe:["ABC-Löschpulver","Flammenbränden","Glutbränden","Sinterschicht"],
   quelle:"VL RB 5, F. 22–23"
 },
 {
@@ -545,6 +603,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Aus NaCl und anderen Alkalimetallchloriden; es schmilzt zu einer erstickenden Sinterschicht",
   nah:"Aus NH₄H₂PO₄; es schmilzt zu einer erstickenden Sinterschicht",
   falsch:"Aus Natriumhydrogencarbonat; es wirkt antikatalytisch durch Kettenabbruch",
+  begriffe:["Natriumchlorid NaCl","Sinterschicht"],
   quelle:"VL RB 5, F. 24, 66"
 },
 {
@@ -554,6 +613,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Vorteile: rückstandsfrei und elektrisch isolierend. Nachteile: nur stationär einsetzbar, alte Halone schädigen die Ozonschicht",
   nah:"Vorteile: rückstandsfrei und auch mobil im Feuerlöscher einsetzbar. Nachteile: stark giftig, deshalb nur in unbesetzten Räumen",
   falsch:"Vorteile: sehr günstig und unbegrenzt verfügbar. Nachteile: starke Rückstandsbildung und Wasserschaden",
+  begriffe:["universell verwendbar","elektrisch isolierend","rückstandsfrei","Halone","Ozonschicht","Montreal-Protokoll","stationär","homogene Inhibition"],
   quelle:"VL RB 5, F. 5, 25–27, 46"
 }
 

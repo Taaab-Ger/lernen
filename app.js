@@ -477,6 +477,7 @@
     $("antwort-hinten").innerHTML = f.antwort;
     $("quelle-hinten").textContent = f.quelle || "";
     verstecke($("karten-knoepfe"));
+    sprachUiSetzen(f);
     hoeheAngleichen();
   }
 
@@ -505,6 +506,252 @@
     if (!$("karte").classList.contains("um")) return;
     antwortVerbuchen(zustand.reihe[zustand.pos], ok);
     weiterSchalten();
+  }
+
+  /* ================= Gesprochene Antwort bewerten =================
+     Die Bewertung zählt, wie viele der in f.begriffe hinterlegten
+     Schlüsselbegriffe in der Mitschrift vorkommen. Das ist Begriffsabdeckung,
+     kein Sinnverständnis – darum bleibt die Einstufung ins Leitner-Fach
+     ausschließlich bei den Knöpfen "Gewusst" und "Nochmal".
+
+     Ein Begriff darf Alternativen mit "|" trennen ("Blausäure|HCN"); es genügt,
+     wenn eine davon fällt. Eine leere Begriffsliste heißt: diese Frage wird
+     nicht per Sprache bewertet (Rechenaufgaben).                              */
+
+  var SPR_SCHWELLE = 0.78;   // ab dieser Ähnlichkeit gilt ein Wort als getroffen
+
+  // Tief- und hochgestellte Ziffern auf normale bringen, sonst wird aus CO₂
+  // beim Normalisieren "co" und der Begriff "CO2" trifft nicht mehr
+  var SPR_ZIFFERN = {
+    "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4",
+    "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9"
+  };
+
+  // Gross-/Kleinschreibung, Umlaute und Satzzeichen sollen keine Rolle spielen
+  function sprNorm(s) {
+    s = String(s == null ? "" : s).toLowerCase();
+    s = s.replace(/[₀-₉⁰⁴-⁹¹²³]/g,
+                  function (c) { return SPR_ZIFFERN[c] || " "; });
+    s = s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    s = s.replace(/[^a-z0-9]+/g, " ");
+    return s.replace(/^ +| +$/g, "");
+  }
+
+  function sprTokens(s) {
+    var roh = sprNorm(s).split(" "), aus = [];
+    for (var i = 0; i < roh.length; i++) if (roh[i]) aus.push(roh[i]);
+    return aus;
+  }
+
+  // Levenshtein-Abstand, damit Verhörer wie "Flashower" noch zählen
+  function sprDistanz(a, b) {
+    var m = a.length, n = b.length, i, j;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    var vor = [], akt = [];
+    for (j = 0; j <= n; j++) vor[j] = j;
+    for (i = 1; i <= m; i++) {
+      akt[0] = i;
+      for (j = 1; j <= n; j++) {
+        var kosten = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        akt[j] = Math.min(akt[j - 1] + 1, vor[j] + 1, vor[j - 1] + kosten);
+      }
+      for (j = 0; j <= n; j++) vor[j] = akt[j];
+    }
+    return vor[n];
+  }
+
+  function sprWortTrifft(wort, tokens) {
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t === wort) return true;
+      var kurz = t.length < wort.length ? t : wort;
+      var lang = t.length < wort.length ? wort : t;
+      // Beugung: "Norm" in "Normen", "Gruppe" in "Gruppen"
+      if (kurz.length >= 4 && lang.length - kurz.length <= 3 && lang.indexOf(kurz) === 0) return true;
+      // Verhörer: ähnlich genug geschrieben
+      if (wort.length >= 4 && lang.length - kurz.length <= 3 &&
+          1 - sprDistanz(t, wort) / lang.length >= SPR_SCHWELLE) return true;
+    }
+    return false;
+  }
+
+  // Mehrwortbegriffe: alle Wörter müssen vorkommen, die Reihenfolge ist frei
+  function sprBegriffTrifft(begriff, tokens) {
+    var alternativen = String(begriff).split("|");
+    for (var a = 0; a < alternativen.length; a++) {
+      var woerter = sprTokens(alternativen[a]);
+      if (!woerter.length) continue;
+      var alle = true;
+      for (var w = 0; w < woerter.length; w++) {
+        if (!sprWortTrifft(woerter[w], tokens)) { alle = false; break; }
+      }
+      if (alle) return true;
+    }
+    return false;
+  }
+
+  function sprEtikett(begriff) { return String(begriff).split("|")[0]; }
+
+  function sprBewerten(text, f) {
+    var begriffe = (f && f.begriffe) || [];
+    var tokens = sprTokens(text);
+    var getroffen = [], fehlend = [];
+    for (var i = 0; i < begriffe.length; i++) {
+      if (sprBegriffTrifft(begriffe[i], tokens)) getroffen.push(sprEtikett(begriffe[i]));
+      else fehlend.push(sprEtikett(begriffe[i]));
+    }
+    return {
+      gesamt: begriffe.length,
+      getroffen: getroffen,
+      fehlend: fehlend,
+      prozent: begriffe.length ? Math.round(getroffen.length / begriffe.length * 100) : null,
+      text: text
+    };
+  }
+
+  // Für Tests und zum Nachrechnen von aussen zugänglich
+  window.SPRACHE = { normalisieren: sprNorm, bewerten: sprBewerten, trifft: sprBegriffTrifft };
+
+  /* ---------- Spracherkennung (Web Speech API) ---------- */
+  var SprachKlasse = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var erkenner = null, hoertZu = false, mitschrift = "", neustarts = 0;
+
+  function spracheMoeglich() { return !!SprachKlasse; }
+
+  function mikroAnzeige(an) {
+    var b = $("mikro");
+    if (an) { b.classList.add("hoert"); $("mikro-text").textContent = "Aufnahme beenden"; }
+    else    { b.classList.remove("hoert"); $("mikro-text").textContent = mitschrift ? "Nochmal sprechen" : "Antwort sprechen"; }
+  }
+
+  function mitschriftZeigen(t) {
+    var m = $("mitschrift");
+    if (t) { m.textContent = t; zeige(m); } else { m.textContent = ""; verstecke(m); }
+    hoeheAngleichen();
+  }
+
+  function mikroStarten() {
+    if (!SprachKlasse || hoertZu) return;
+    mitschrift = ""; neustarts = 0;
+    mitschriftZeigen("");
+    $("sprechen-hinweis").textContent = "";
+    erkenner = new SprachKlasse();
+    erkenner.lang = "de-DE";
+    erkenner.continuous = true;
+    erkenner.interimResults = true;
+    erkenner.maxAlternatives = 1;
+
+    erkenner.onresult = function (e) {
+      var vorlaeufig = "";
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var stueck = e.results[i][0].transcript;
+        if (e.results[i].isFinal) mitschrift += stueck + " ";
+        else vorlaeufig += stueck;
+      }
+      mitschriftZeigen(mitschrift + vorlaeufig);
+    };
+
+    erkenner.onerror = function (e) {
+      hoertZu = false;
+      mikroAnzeige(false);
+      var meldung = "Die Spracherkennung hat nicht geantwortet. Bitte noch einmal.";
+      if (e && (e.error === "not-allowed" || e.error === "service-not-allowed"))
+        meldung = "Kein Zugriff auf das Mikrofon. Bitte in den Einstellungen für diese Seite erlauben.";
+      else if (e && e.error === "no-speech") meldung = "Nichts gehört – bitte noch einmal.";
+      else if (e && e.error === "network")
+        meldung = "Die Spracherkennung braucht Internet – offline lässt sie sich nicht nutzen.";
+      else if (e && e.error === "audio-capture") meldung = "Kein Mikrofon gefunden.";
+      $("sprechen-hinweis").textContent = meldung;
+    };
+
+    erkenner.onend = function () {
+      // Manche Browser beenden nach einer Sprechpause von selbst
+      if (hoertZu && neustarts < 2) {
+        neustarts++;
+        try { erkenner.start(); return; } catch (x) { /* weiter unten auswerten */ }
+      }
+      if (hoertZu) { hoertZu = false; mikroAnzeige(false); sprachAuswerten(); }
+    };
+
+    try { erkenner.start(); } catch (x) {
+      $("sprechen-hinweis").textContent = "Die Spracherkennung ließ sich nicht starten.";
+      return;
+    }
+    hoertZu = true;
+    mikroAnzeige(true);
+  }
+
+  function mikroBeenden() {
+    if (!hoertZu) return;
+    hoertZu = false;
+    try { erkenner.stop(); } catch (x) {}
+    mikroAnzeige(false);
+    sprachAuswerten();
+  }
+
+  // Erkennung wegwerfen, ohne zu bewerten (Kartenwechsel, Abbruch)
+  function mikroAbbrechen() {
+    if (!hoertZu) return;
+    hoertZu = false;
+    try { erkenner.abort(); } catch (x) {}
+    mikroAnzeige(false);
+  }
+
+  function sprachAuswerten() {
+    var f = zustand.reihe[zustand.pos];
+    if (!f) return;
+    var text = mitschrift.replace(/^\s+|\s+$/g, "");
+    if (!text) { $("sprechen-hinweis").textContent = "Nichts gehört – bitte noch einmal."; return; }
+    bewertungZeigen(sprBewerten(text, f));
+    if (!$("karte").classList.contains("um")) umdrehen();
+  }
+
+  function bewertungZeigen(e) {
+    var kreis = $("bewertung-kreis");
+    $("bewertung-prozent").textContent = e.prozent + " %";
+    kreis.className = "bewertung-kreis " + (e.prozent >= 80 ? "gut" : e.prozent >= 50 ? "mittel" : "schwach");
+
+    $("bewertung-titel").textContent =
+      e.prozent >= 80 ? "Sitzt gut" : e.prozent >= 50 ? "Teilweise getroffen" : "Da fehlt noch viel";
+    $("bewertung-sub").textContent =
+      e.getroffen.length + " von " + e.gesamt + " Schlüsselbegriffen genannt";
+
+    var liste = $("begriff-liste");
+    liste.innerHTML = "";
+    function chip(t, ja) {
+      var s = document.createElement("span");
+      s.className = "begriff " + (ja ? "ja" : "nein");
+      s.textContent = (ja ? "✓ " : "• ") + t;
+      liste.appendChild(s);
+    }
+    e.getroffen.forEach(function (t) { chip(t, true); });
+    e.fehlend.forEach(function (t) { chip(t, false); });
+
+    $("mitschrift-echo").textContent = "Verstanden: „" + e.text + "“";
+    zeige($("bewertung"));
+    hoeheAngleichen();
+  }
+
+  // Beim Kartenwechsel alles zurücksetzen
+  function sprachUiSetzen(f) {
+    mikroAbbrechen();
+    mitschrift = "";
+    verstecke($("bewertung"));
+    mitschriftZeigen("");
+    $("sprechen-hinweis").textContent = "";
+    if (!spracheMoeglich()) { verstecke($("sprechen")); return; }
+    zeige($("sprechen"));
+    mikroAnzeige(false);
+    if (f.begriffe && f.begriffe.length) {
+      zeige($("mikro"));
+    } else {
+      verstecke($("mikro"));
+      $("sprechen-hinweis").textContent =
+        "Rechenaufgabe – eine gesprochene Antwort lässt sich hier nicht sinnvoll in Prozent bewerten.";
+    }
   }
 
   // ---------- Multiple Choice ----------
@@ -636,6 +883,7 @@
   }
 
   function zumStart() {
+    mikroAbbrechen();
     verstecke($("lauf"));
     verstecke($("ergebnis"));
     zeige($("start"));
@@ -683,6 +931,14 @@
   $("abbrechen").addEventListener("click", zumStart);
   $("neu").addEventListener("click", zumStart);
   $("karte").addEventListener("click", umdrehen);
+
+  // Der Sprechbereich liegt in der Karte: Klicks dort dürfen sie nicht umdrehen
+  $("sprechen").addEventListener("click", function (e) { e.stopPropagation(); });
+  $("bewertung").addEventListener("click", function (e) { e.stopPropagation(); });
+  $("mikro").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (hoertZu) mikroBeenden(); else mikroStarten();
+  });
   $("gewusst").addEventListener("click", function () { karteBewerten(true); });
   $("nochmal").addEventListener("click", function () { karteBewerten(false); });
   $("weiter").addEventListener("click", weiterSchalten);
@@ -695,7 +951,9 @@
     if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
 
     if (zustand.modus === "karten") {
-      if (e.code === "Space") { e.preventDefault(); umdrehen(); }
+      // Während der Aufnahme beendet die Leertaste sie, statt die Karte zu drehen
+      if (e.code === "Space" && hoertZu) { e.preventDefault(); mikroBeenden(); }
+      else if (e.code === "Space") { e.preventDefault(); umdrehen(); }
       else if (e.key === "1") karteBewerten(false);
       else if (e.key === "2") karteBewerten(true);
       else if (e.key === "Enter" && $("karte").classList.contains("um")) karteBewerten(true);

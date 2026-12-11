@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"GHS02 Flamme und GHS07 Ausrufezeichen",
   nah:"GHS02 Flamme und GHS05 Ätzwirkung",
   falsch:"GHS01 explodierende Bombe und GHS04 Gasflasche",
+  begriffe:["GHS02 (Flamme)","GHS07 (Ausrufezeichen)"],
   quelle:"VL GS K, F. 16–17"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"GHS02 Flamme und GHS04 Gasflasche",
   nah:"GHS02 Flamme und GHS09 Umwelt",
   falsch:"GHS05 Ätzwirkung und GHS08 Gesundheitsgefahr",
+  begriffe:["GHS02 (Flamme)","GHS04 (Gasflasche)"],
   quelle:"VL GS K, F. 16–17"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Kein GHS-Piktogramm, da kein Gefahrstoff nach CLP",
   nah:"Nur GHS07 Ausrufezeichen wegen Augenreizung",
   falsch:"GHS03 Flamme über Kreis, da es die Verbrennung fördert",
+  begriffe:["kein GHS-Piktogramm|kein Piktogramm","kein Gefahrstoff","CLP-Verordnung"],
   quelle:"VL GS K, F. 16–17"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"GHS05 Ätzwirkung",
   nah:"GHS05 Ätzwirkung und GHS02 Flamme",
   falsch:"GHS04 Gasflasche und GHS09 Umwelt",
+  begriffe:["GHS05 (Ätzwirkung)"],
   quelle:"VL GS K, F. 16–17"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Wenn mindestens eines der fünf Kriterien zutrifft, z. B. Zuordnung zu einer Gefahrenklasse oder ein zugewiesener Arbeitsplatzgrenzwert",
   nah:"Nur wenn alle fünf Kriterien gleichzeitig zutreffen, also Gefahrenklasse, Explosionsfähigkeit und Arbeitsplatzgrenzwert zusammen",
   falsch:"Wenn der Stoff im Straßenverkehr nach ADR befördert wird",
+  begriffe:["Arbeitsplatzgrenzwert"],
   quelle:"VL GS K, F. 11"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Physikalisch z. B. explosiv, entzündbar, oxidierend; gesundheitlich z. B. akut toxisch, ätzend, karzinogen",
   nah:"Physikalisch z. B. explosiv, entzündbar, karzinogen; gesundheitlich z. B. akut toxisch, ätzend, oxidierend",
   falsch:"Physikalisch z. B. gewässergefährdend; gesundheitlich z. B. die Ozonschicht schädigend",
+  begriffe:["Physikalische Gefahren","Gesundheitsgefahren"],
   quelle:"VL GS K, F. 12–13"
 },
 {
@@ -63,6 +69,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"EU: REACH und CLP; national: ChemG, GefStoffV und TRGS; Transport: GGBefG und ADR",
   nah:"EU: REACH und ADR; national: ChemG, Betriebssicherheitsverordnung und TRGS",
   falsch:"Ausschließlich das Bundes-Immissionsschutzgesetz",
+  begriffe:["Europäisch","REACH","National","Chemikaliengesetz (ChemG)","Gefahrstoffverordnung (GefStoffV)","TRGS","Transport"],
   quelle:"VL GS K, F. 3–5, 8, 10, 26"
 },
 {
@@ -72,6 +79,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Oben Gefahrnummer, unten UN-Nummer; verdoppelte Ziffer bedeutet verstärkte Gefahr, die 0 keine Nebengefahr",
   nah:"Oben UN-Nummer, unten Gefahrnummer; verdoppelte Ziffer bedeutet verstärkte Gefahr, die 0 keine Nebengefahr",
   falsch:"Oben die Gefahrgutklasse nach ADR, unten die Telefonnummer des Absenders",
+  begriffe:["Oben","Unten","UN-Nummer","Verdoppelte Ziffer","Angehängte 0"],
   quelle:"VL GS K, F. 32–35"
 },
 {
@@ -81,6 +89,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Leicht entzündbarer flüssiger Stoff – Benzin (Ottokraftstoff)",
   nah:"Entzündbarer flüssiger Stoff ohne Nebengefahr – Dieselkraftstoff",
   falsch:"Entzündbarer fester Stoff – Kohle oder Ruß",
+  begriffe:["Benzin|Ottokraftstoff"],
   quelle:"VL GS K, F. 32–35"
 },
 {
@@ -90,6 +99,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Entzündbarer flüssiger Stoff mit der Nebengefahr giftig",
   nah:"Giftiger Stoff mit der Nebengefahr entzündbar",
   falsch:"Entzündbarer fester Stoff, 36fach verdünnt",
+  begriffe:["entzündbarer flüssiger Stoff","zusätzlich giftig"],
   quelle:"VL GS K, F. 32–35"
 },
 {
@@ -99,6 +109,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Physikalische Gefahren, Gesundheitsgefahren, Umweltgefahren und weitere Gefahren",
   nah:"Physikalische Gefahren, Gesundheitsgefahren, Umweltgefahren und Transportgefahren",
   falsch:"Die Gefahrgutklassen 1 bis 9 nach ADR",
+  begriffe:["Physikalische Gefahren","Gesundheitsgefahren","Umweltgefahren","Weitere Gefahren"],
   quelle:"VL GS K, F. 12–14"
 },
 
@@ -110,6 +121,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Graphit-Anode auf Kupferfolie, Kathode auf Aluminiumfolie, Separator, Elektrolyt mit LiPF<sub>6</sub> und Gehäuse",
   nah:"Graphit-Anode auf Aluminiumfolie, Kathode auf Kupferfolie, Separator, Elektrolyt mit LiPF<sub>6</sub> und Gehäuse",
   falsch:"Bleiplatten in verdünnter Schwefelsäure mit Separator",
+  begriffe:["Anode","Kupferfolie","Kathode","Aluminiumfolie","Separator","Elektrolyt","LiPF6","Gehäuse"],
   quelle:"VL GS 1, F. 6–17"
 },
 {
@@ -119,6 +131,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Mechanischer, thermischer und elektrischer Stress",
   nah:"Mechanischer, thermischer und chemischer Stress durch Luftfeuchtigkeit",
   falsch:"Ausschließlich eine zu geringe Ladeleistung im Winter",
+  begriffe:["Mechanischer Stress","Thermischer Stress","Elektrischer Stress","unkontrollierten Energiefreisetzung"],
   quelle:"VL GS 1, F. 18–19"
 },
 {
@@ -128,6 +141,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Weil aufeinanderfolgende exotherme Reaktionen mehr Wärme erzeugen, als die Zelle abführen kann",
   nah:"Weil die Zelle beim Erwärmen immer mehr Strom aufnimmt und sich dadurch weiter auflädt",
   falsch:"Weil der Separator bei Hitze Sauerstoff aus der Umgebungsluft ansaugt",
+  begriffe:["exotherme Zersetzungsreaktionen","als sie abführen kann"],
   quelle:"VL GS 1, F. 18–21; VL GS 2, F. 2, 33"
 },
 {
@@ -137,6 +151,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Zelle öffnet durch Überdruck, brennbare und toxische Gase treten aus und entzünden sich",
   nah:"Die Zelle öffnet durch Überdruck und saugt dabei kühle Umgebungsluft ein",
   falsch:"Die Zelle entlädt sich kontrolliert über ein Ventil, ohne Gase freizusetzen",
+  begriffe:["Druck","Zellbrand","Propagation"],
   quelle:"VL GS 1, F. 18–21; VL GS 2, F. 33"
 },
 {
@@ -146,6 +161,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Fluorwasserstoff (HF) und POF<sub>3</sub>",
   nah:"Chlorwasserstoff (HCl) und Phosgen (COCl<sub>2</sub>)",
   falsch:"Ausschließlich Wasserdampf und Stickstoff",
+  begriffe:["LiPF6","Fluorwasserstoff (HF)","POF3"],
   quelle:"VL GS 2, F. 2–8"
 },
 {
@@ -155,6 +171,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Kathode setzt selbst Sauerstoff frei, und Reaktionen laufen noch Stunden weiter – daher Gefahr der Wiederentzündung",
   nah:"Der Elektrolyt setzt selbst Sauerstoff frei, Reaktionen enden aber mit dem Löschen – eine Wiederentzündung ist ausgeschlossen",
   falsch:"Die Zelle brennt nur bei guter Luftzufuhr und erlischt beim Abdecken dauerhaft",
+  begriffe:["Kathode setzt Sauerstoff frei","ohne Luftzufuhr","Wiederentzündung","Stunden"],
   quelle:"VL GS 2, F. 27–30, 33–34"
 },
 {
@@ -164,6 +181,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Flutungscontainer, Löschlanze und Löschdecke – dazu viel Wasser zur Kühlung",
   nah:"Flutungscontainer, Löschlanze und Löschdecke – dazu CO<sub>2</sub> zur Kühlung",
   falsch:"Ausschließlich Metallbrandpulver, weil Lithium ein Metall ist",
+  begriffe:["viel Wasser","Flutungscontainer","Löschlanze","Löschdecke"],
   quelle:"VL GS 2, F. 33–36"
 },
 
@@ -175,6 +193,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Atomar, biologisch, chemisch",
   nah:"Atomar, bakteriell, chemisch",
   falsch:"Atemschutz, Brandschutz, Chemikalienschutz",
+  begriffe:["CBRN"],
   quelle:"VL GS 2, F. 39–40"
 },
 {
@@ -184,6 +203,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die spontane Umwandlung instabiler Atomkerne unter Aussendung ionisierender Strahlung",
   nah:"Die spontane Umwandlung stabiler Atomkerne unter Aussendung ionisierender Strahlung",
   falsch:"Die Fähigkeit eines Stoffes, nach Belichtung im Dunkeln nachzuleuchten",
+  begriffe:["instabiler Atomkerne","ionisierende Strahlung"],
   quelle:"VL GS 2, F. 41"
 },
 {
@@ -193,6 +213,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Nukleare Gefahren haben das deutlich größere Schadenspotenzial; beide fallen unter A",
   nah:"Radiologische Gefahren haben das deutlich größere Schadenspotenzial; beide fallen unter A",
   falsch:"Radiologische Gefahren fallen unter B, nukleare unter C",
+  begriffe:["Radiologisch","psychologische Wirkung","Nuklear","größeres Schadenspotenzial"],
   quelle:"VL GS 2, F. 39–43"
 },
 {
@@ -202,6 +223,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ca. 10 cm in Luft, ca. 45 µm im Gewebe – ein Blatt Papier schirmt ab",
   nah:"Ca. 10 m in Luft, ca. 45 mm im Gewebe – ein Blatt Papier schirmt ab",
   falsch:"Mehrere hundert Meter in Luft – nur dicke Bleiwände schirmen ab",
+  begriffe:["10 cm in Luft","Blatt Papier"],
   quelle:"VL GS 2, F. 44–60"
 },
 {
@@ -211,6 +233,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Sie wird nur exponentiell abgeschwächt; die Halbwertsdicke von Blei beträgt ca. 14 mm",
   nah:"Sie wird nur exponentiell abgeschwächt; die Halbwertsdicke von Blei beträgt ca. 14 cm",
   falsch:"Sie wird von wenigen Millimetern Aluminium vollständig abgeschirmt",
+  begriffe:["Halbwertsdicke von Blei"],
   quelle:"VL GS 2, F. 44–60"
 },
 {
@@ -220,6 +243,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die nach Strahlungsart gewichtete Energiedosis in Sievert; Lebensrettung 100 mSv",
   nah:"Die nach Strahlungsart gewichtete Energiedosis in Sievert; Lebensrettung 250 mSv",
   falsch:"Die Anzahl der Zerfälle pro Sekunde in Becquerel; Lebensrettung 100 Bq",
+  begriffe:["Äquivalentdosis H","biologische Wirkung","Strahlungsart gewichtet","Sievert","Lebensrettung"],
   quelle:"VL GS 2, F. 62–63"
 },
 {
@@ -229,6 +253,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Vorsätzliche, fahrlässige oder natürliche Freisetzung von Toxinen oder pathogenen Mikroorganismen",
   nah:"Ausschließlich die vorsätzliche Freisetzung pathogener Mikroorganismen",
   falsch:"Die Freisetzung von Industriechemikalien bei einem Gefahrguttransport",
+  begriffe:["Biologische Gefahren","Toxine","pathogene Mikroorganismen"],
   quelle:"VL GS 2, F. 66–71"
 },
 {
@@ -238,6 +263,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Alle Gefährdungen durch chemische Stoffe, fest, flüssig, gasförmig oder als Dampf bzw. Aerosol",
   nah:"Nur Gefährdungen durch gasförmige chemische Stoffe und Aerosole",
   falsch:"Nur Gefährdungen, die absichtlich herbeigeführt werden",
+  begriffe:["Gefährdungen","Dämpfe|Aerosole","Industriechemikalien","Gefahrguttransporte"],
   quelle:"VL GS 2, F. 72–74"
 },
 {
@@ -247,6 +273,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Nach dem Wirkungsort: Nerven-, Haut-, Lungen- und Blutkampfstoffe",
   nah:"Nach dem Aggregatzustand: feste, flüssige, gasförmige und aerosolförmige Kampfstoffe",
   falsch:"Nach dem Herstellungsjahr: Kampfstoffe der ersten bis vierten Generation",
+  begriffe:["Wirkungsort im Körper"],
   quelle:"VL GS 2, F. 77–80"
 }
 

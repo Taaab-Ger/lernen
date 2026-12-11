@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Inkorporation, Kontamination und gefährliche Einwirkung von außen",
   nah:"Inkorporation, Kontamination und Kontaminationsverschleppung",
   falsch:"Atemgifte, Angstreaktion und Ausbreitung",
+  begriffe:["Inkorporation","Inkorporation ausschließen","Kontamination","Kontamination vermeiden","Gefährliche Einwirkung von außen","so gering wie möglich"],
   quelle:"VL GS E, F. 3"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"I ohne Sonderausrüstung, II nur mit Sonderausrüstung und Überwachung, III zusätzlich mit sachkundiger Person",
   nah:"I nur mit Sonderausrüstung, II ohne Sonderausrüstung, III zusätzlich mit sachkundiger Person",
   falsch:"I für chemische, II für biologische und III für atomare Gefahren",
+  begriffe:["ohne Sonderausrüstung","besonderer Überwachung","sachkundigen Person","Feuerwehr","Einsatzpläne","Dekon-Platz"],
   quelle:"VL GS E, F. 4–7, 32"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Form I nur Feststoffe, Form II zusätzlich bedingt Flüssigkeiten, Form III gasdicht",
   nah:"Form I nur Feststoffe, Form II gasdicht, Form III zusätzlich temperaturbeständig",
   falsch:"Form I für Innenangriff, Form II für Außenangriff, Form III für Waldbrände",
+  begriffe:["Feststoffen","Schutzhaube mit Kragen","Flüssigkeiten","Durchdringungszeiten"],
   quelle:"VL GS E, F. 8–10"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Stufe 1 Sofort-, Stufe 2 Kurz-, Stufe 3 Detail- und Stufe 4 Experteninformationen",
   nah:"Stufe 1 Kurz-, Stufe 2 Sofort-, Stufe 3 Experten- und Stufe 4 Detailinformationen",
   falsch:"Stufe 1 Erkundung, Stufe 2 Absperrung, Stufe 3 Menschenrettung, Stufe 4 Dekontamination",
+  begriffe:["1 Sofortinformationen","Warntafeln","2 Kurzinformationen","ERI-Cards","3 Detailinformationen","GESTIS","4 Experteninformationen","Fachberater ABC"],
   quelle:"VL GS E, F. 12–23"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Gefahrenbereich 50 m (nur mit PSA), Absperrbereich 100 m (nur Einsatz- und Unterstützungskräfte)",
   nah:"Gefahrenbereich 100 m (nur mit PSA), Absperrbereich 50 m (nur Einsatz- und Unterstützungskräfte)",
   falsch:"Gefahrenbereich 5 m, Absperrbereich 10 m; beide sind für alle Personen frei zugänglich",
+  begriffe:["Gefahrenbereich","Absperrbereich","Übergangsbereich","Dekon-Platz","Wind zugewandten","25 µSv/h"],
   quelle:"VL GS E, F. 28, 32; VL GS 2, F. 64"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Sofort-, Standard- und erweiterte Dekontamination; GAMS = Gefahr erkennen, Absperren, Menschenrettung, Spezialkräfte alarmieren",
   nah:"Sofort-, Standard- und erweiterte Dekontamination; GAMS = Gefahr erkennen, Alarmieren, Menschenrettung, Sofortdekontamination",
   falsch:"Nass-, Trocken- und Chemikaliendekontamination; GAMS = Gas, Atemschutz, Menschen, Schaum",
+  begriffe:["Dekon-Stufe I","Dekon-Stufe II","Dekon-Stufe III","GAMS-Regel"],
   quelle:"VL GS E, F. 27, 29–32"
 },
 
@@ -65,6 +71,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Stoffe, die bei ausreichender Aktivierung stark exotherm unter Entwicklung von Wärme und Gasen reagieren",
   nah:"Stoffe, die bei Zündung langsam und ohne Gasentwicklung abbrennen",
   falsch:"Stoffe, die sich bei Kontakt mit Wasser selbst entzünden",
+  begriffe:["Explosivstoffe","ausreichender energetischer Aktivierung","Wärmeenergie","Gase","heftige expandierende Wirkung","Gefahrstoffrecht","Transportrecht (ADR)","Gefahrgutklasse 1"],
   quelle:"VL GS 6, F. 3–6"
 },
 {
@@ -74,6 +81,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Detonation läuft über, Deflagration unter der Schallgeschwindigkeit ab",
   nah:"Detonation läuft unter, Deflagration über der Schallgeschwindigkeit ab",
   falsch:"Detonation findet an der Luft statt, Deflagration nur unter Wasser",
+  begriffe:["Detonation","schneller als die Schallgeschwindigkeit","Deflagration","langsamer als die Schallgeschwindigkeit"],
   quelle:"VL GS 6, F. 3–6"
 },
 {
@@ -83,6 +91,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Initialsprengstoffe, Pyrotechnika, Sprengstoffe, Treibmittel und Zündmittel",
   nah:"Initialsprengstoffe, Pyrotechnika, Sprengstoffe, Treibmittel und Oxidationsmittel",
   falsch:"Die Unterklassen 1.1 bis 1.6 der Gefahrgutklasse 1",
+  begriffe:["Initialsprengstoffe","Pyrotechnika","Sprengstoffe","Treibmittel","Zündmittel","Initialenergie"],
   quelle:"VL GS 6, F. 7–17, 30–34"
 },
 {
@@ -92,6 +101,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ein Oxidationsmittel und einen Brennstoff bzw. Reduktionsmittel",
   nah:"Ein Oxidationsmittel und einen Initialsprengstoff",
   falsch:"Ein Lösungsmittel und einen Stabilisator",
+  begriffe:["Oxidationsmittel","Brennstoff|Reduktionsmittel"],
   quelle:"VL GS 6, F. 7–17"
 },
 {
@@ -101,6 +111,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Meist an Stickstoff gebunden (Nitro- oder Nitratgruppen), seltener an Chlor (Chlorate, Perchlorate)",
   nah:"Meist an Chlor gebunden (Chlorate, Perchlorate), seltener an Stickstoff (Nitrogruppen)",
   falsch:"Als physikalisch gelöster Luftsauerstoff in den Poren des Stoffes",
+  begriffe:["Sauerstoff","Stickstoff","Chlor","Kohlenstoff","Wasserstoff"],
   quelle:"VL GS 6, F. 3–6"
 },
 {
@@ -110,6 +121,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"OB = [d − 2a − b/2] · 1600 / M",
   nah:"OB = [d − 2a − b/2] · 100 / M",
   falsch:"OB = [a + b + c + d] / M",
+  begriffe:["Beispiel Octogen"],
   quelle:"VL GS 6, F. 19–23"
 },
 {
@@ -119,6 +131,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Unvollständige Oxidation mit Bildung giftiger Gase wie CO; die Wirkung ist bei einer Bilanz nahe null am stärksten",
   nah:"Unvollständige Oxidation mit Bildung giftiger Gase wie CO; die Wirkung ist bei einer möglichst stark negativen Bilanz am stärksten",
   falsch:"Überschuss an Sauerstoff, der vollständig zu CO<sub>2</sub> und Wasser führt",
+  begriffe:["unvollständige Oxidation","giftige Gase","Je ausgeglichener","stärker die Sprengwirkung"],
   quelle:"VL GS 6, F. 19–23"
 },
 {
@@ -128,6 +141,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"V<sub>0</sub> = 22,4 l/mol · n · 1000, wobei n nur die gasförmigen Produkte je Gramm zählt",
   nah:"V<sub>0</sub> = 22,4 l/mol · n · 1000, wobei n alle Produkte einschließlich festem Kohlenstoff zählt",
   falsch:"V<sub>0</sub> = 22,4 l/mol · M, also molares Volumen mal molare Masse",
+  begriffe:[],
   quelle:"VL GS 6, F. 24–26"
 },
 {
@@ -137,6 +151,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Erst H zu H<sub>2</sub>O, dann C zu CO, dann CO zu CO<sub>2</sub>, schließlich N zu N<sub>2</sub>",
   nah:"Erst C zu CO, dann H zu H<sub>2</sub>O, dann CO zu CO<sub>2</sub>, schließlich N zu N<sub>2</sub>",
   falsch:"Erst N zu NO<sub>2</sub>, dann C zu CO<sub>2</sub>, dann H zu H<sub>2</sub>",
+  begriffe:["Wasserstoff","restlichen Sauerstoff","C zu CO","CO zu CO2","Stickstoff","Beispiel Octogen"],
   quelle:"VL GS 6, F. 35–39"
 },
 {
@@ -146,6 +161,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Zuerst C zu CO, dann H zu H<sub>2</sub>O; zusätzlich werden ein Drittel bzw. ein Sechstel des CO weiter umgesetzt",
   nah:"Zuerst H zu H<sub>2</sub>O, dann C zu CO; zusätzlich werden ein Drittel bzw. ein Sechstel des CO weiter umgesetzt",
   falsch:"Es wird statt mit Sauerstoff mit Stickstoff bilanziert",
+  begriffe:["C → CO","H → H2O","ein Drittel","ein Sechstel"],
   quelle:"VL GS 6, F. 35, 40–43"
 }
 

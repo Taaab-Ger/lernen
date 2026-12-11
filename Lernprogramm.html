@@ -135,11 +135,31 @@
           <div class="karte-seite" id="karte-vorn">
             <div class="karte-label">Frage</div>
             <div class="karte-text" id="frage-vorn"></div>
+            <div class="sprechen versteckt" id="sprechen">
+              <button class="mikro" id="mikro" type="button">
+                <span class="mikro-punkt"></span><span id="mikro-text">Antwort sprechen</span>
+              </button>
+              <div class="mitschrift versteckt" id="mitschrift"></div>
+              <div class="sprechen-hinweis" id="sprechen-hinweis"></div>
+            </div>
             <div class="karte-tipp">Klicken oder <kbd>Leertaste</kbd> zum Umdrehen</div>
           </div>
           <div class="karte-seite" id="karte-hinten">
             <div class="karte-label">Musterlösung</div>
             <div class="karte-frage-echo" id="frage-hinten"></div>
+            <div class="bewertung versteckt" id="bewertung">
+              <div class="bewertung-kopf">
+                <div class="bewertung-kreis" id="bewertung-kreis"><span id="bewertung-prozent">0 %</span></div>
+                <div>
+                  <div class="bewertung-titel" id="bewertung-titel"></div>
+                  <div class="bewertung-sub" id="bewertung-sub"></div>
+                </div>
+              </div>
+              <div class="begriff-liste" id="begriff-liste"></div>
+              <div class="mitschrift-echo" id="mitschrift-echo"></div>
+              <div class="bewertung-fuss">Die Prozentzahl zählt, wie viele Schlüsselbegriffe vorkamen –
+                ob du es verstanden hast, entscheidest du selbst mit den Knöpfen darunter.</div>
+            </div>
             <div class="karte-text" id="antwort-hinten"></div>
             <div class="karte-quelle" id="quelle-hinten"></div>
           </div>

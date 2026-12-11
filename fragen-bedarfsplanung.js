@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Hilfsfrist, Funktionsstärke, Einsatzmittel und Erreichungsgrad",
   nah:"Hilfsfrist, Funktionsstärke, Einsatzmittel und Alarmverfügbarkeit",
   falsch:"Personalkosten, Fahrzeugalter, Standortzahl und Einwohnerzahl",
+  begriffe:["Hilfsfrist","Funktionsstärke","Einsatzmittel","Erreichungsgrad"],
   quelle:"VL BP 2, F. 7"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Strategische Ausrichtung, Transparenz, Festlegung von Sicherheits- und Kostenniveau sowie Planungssicherheit",
   nah:"Strategische Ausrichtung, Transparenz und vor allem die Senkung der Personalkosten",
   falsch:"Die Festlegung der Einsatztaktik für jeden einzelnen Einsatz",
+  begriffe:["Transparenz","Sicherheitsniveau","Planungssicherheit"],
   quelle:"VL BP 2, F. 3–4"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Gemeindestruktur, Risikodarstellung, Planungsziele, IST- und SOLL-Zustand sowie der Abgleich mit Maßnahmenliste",
   nah:"Gemeindestruktur, Risikodarstellung, Planungsziele und der IST-Zustand – ein SOLL-Zustand wird nicht festgelegt",
   falsch:"Die Alarm- und Ausrückeordnung sowie alle Einsatzpläne der Sonderobjekte",
+  begriffe:["Planungsziele","IST-Zustands","SOLL-Zustands","Abgleich IST ↔ SOLL"],
   quelle:"VL BP 2, F. 5, 19"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Brand im Obergeschoss mit verrauchten Rettungswegen; die Hilfsfrist läuft vom Beginn der Notrufabfrage bis zum Eintreffen",
   nah:"Brand im Obergeschoss mit verrauchten Rettungswegen; die Hilfsfrist läuft vom Brandausbruch bis zum Eintreffen",
   falsch:"Ein Kellerbrand ohne Personengefährdung; die Hilfsfrist läuft bis zum Abschluss der Löscharbeiten",
+  begriffe:["Kritischer Wohnungsbrand","verrauchten Rettungswegen","Hilfsfrist","Beginn der Notrufabfrage","bis zum Eintreffen"],
   quelle:"VL BP 2, F. 8, 9, 12, 13"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Nach 9,5 min 10 Funktionen, nach 14,5 min insgesamt 16 Funktionen",
   nah:"Nach 8 min 10 Funktionen, nach 13 min insgesamt 16 Funktionen",
   falsch:"Nach 17 min 9 Funktionen, weitere werden nicht benötigt",
+  begriffe:["Erstangriff: 10 Funktionen","Reanimationsgrenze","Unterstützungseinheit: weitere 6 Funktionen"],
   quelle:"VL BP 2, F. 8, 9, 12, 13"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Alle Intervalle von der Entdeckungs- und Meldezeit über Leitstellen-, Ausrück- und Anfahrtszeit bis zur Erkundungs- und Entwicklungszeit",
   nah:"Nur die Intervalle von der Notrufaufschaltung bis zum Eintreffen am Einsatzort",
   falsch:"Nur die reine Fahrzeit vom Feuerwehrhaus zum Einsatzort",
+  begriffe:["Wirksamwerden der Maßnahme","Leitstellenzeit","Eintreffzeit","Hilfsfrist","Erkundungs","Entwicklungszeit"],
   quelle:"VL BP 2, F. 28–37"
 },
 {
@@ -63,6 +69,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Selbstständiger Trupp 3, Staffel 6, Gruppe 9 und Zug 22 Funktionen",
   nah:"Selbstständiger Trupp 2, Staffel 6, Gruppe 9 und Zug 16 Funktionen",
   falsch:"Trupp 3, Staffel 9, Gruppe 12 und Zug 30 Funktionen",
+  begriffe:["Trupp","Staffel","Gruppe","Zug","kleinste taktische Einheit","taktische Grundeinheit","Innenangriff","Zugtrupp"],
   quelle:"VL BP 2, F. 41; VL BP 3, F. 12"
 },
 {
@@ -72,6 +79,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Anteil der Einsätze, bei denen Frist und Funktionsstärke eingehalten wurden; planerisch 100 %, real angestrebt 90 %",
   nah:"Anteil der Einsätze, bei denen Frist und Funktionsstärke eingehalten wurden; planerisch 90 %, real angestrebt 100 %",
   falsch:"Der Anteil der erfolgreich abgeschlossenen Menschenrettungen",
+  begriffe:["Erreichungsgrad","Planungsfrist/Hilfsfrist","taktische Einheit/Funktionsstärke","Planerischer Erreichungsgrad","Realer Erreichungsgrad"],
   quelle:"VL BP 2, F. 14–15, 43–46"
 },
 {
@@ -81,6 +89,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Aus Gefahren- und Risikoanalyse, Einsatzanalyse und „Dennoch“-Szenarien; sie liefern die Planungsziele und den Bedarf je Standort",
   nah:"Aus Gefahren- und Risikoanalyse, Einsatzanalyse und der durchschnittlichen Einsatzzahl der letzten fünf Jahre",
   falsch:"Aus dem Haushaltsplan der Gemeinde und den Fahrzeugpreisen",
+  begriffe:["Gefahren","Risikoanalyse","Einsatzanalyse","„Dennoch“-Szenarien","Verwendung","Planungsziele"],
   quelle:"VL BP 2, F. 57–68"
 }
 

@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Natürlich (geogen oder biogen) und künstlich",
   nah:"Natürlich (anorganisch oder organisch) und künstlich",
   falsch:"Nach dem Aggregatzustand in fest, flüssig und gasförmig",
+  begriffe:["natürlich","geogen","biogen","künstlich","tierisch","pflanzlich"],
   quelle:"VL GS 4, F. 5–6"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Dosis, bei der 50 % der Versuchstiere sterben, meist in mg je kg Körpergewicht",
   nah:"Die Dosis, bei der 50 % der Versuchstiere erste Symptome zeigen, meist in mg je kg Körpergewicht",
   falsch:"Die Konzentration in der Luft, die 50 Tage lang gefahrlos eingeatmet werden kann",
+  begriffe:["LD50-Wert","24 Stunden","mg pro kg Körpergewicht","Je kleiner der Wert","desto giftiger"],
   quelle:"VL GS 4, F. 7"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Anwendung, Spezies, Dosis und die gewünschte bzw. unerwünschte Wirkung",
   nah:"Anwendung, Spezies, Dosis und der Aggregatzustand des Stoffes",
   falsch:"Preis, Herkunftsland, Verpackung und Haltbarkeit",
+  begriffe:["Spezies","Dosis","Digitalis"],
   quelle:"VL GS 4, F. 3, 8"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Expositionsphase, toxikokinetische Phase, toxikodynamische Phase",
   nah:"Expositionsphase, toxikodynamische Phase, toxikokinetische Phase",
   falsch:"Zündphase, Ausbreitungsphase, Abkühlphase",
+  begriffe:["Expositionsphase","Toxikokinetische Phase","Toxikodynamische Phase"],
   quelle:"VL GS 4, F. 10"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Toxikokinetik: was der Körper mit dem Stoff macht (ADME). Toxikodynamik: was der Stoff mit dem Körper macht",
   nah:"Toxikodynamik: was der Körper mit dem Stoff macht (ADME). Toxikokinetik: was der Stoff mit dem Körper macht",
   falsch:"Toxikokinetik beschreibt akute, Toxikodynamik chronische Vergiftungen",
+  begriffe:["Toxikokinetik","ADME","Toxikodynamik"],
   quelle:"VL GS 4, F. 12, 25–26"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Akut: einmalig hohe Dosis mit schneller Wirkung. Chronisch: häufig kleine Dosen, die kumulieren",
   nah:"Akut: häufig kleine Dosen mit schneller Wirkung. Chronisch: einmalig hohe Dosis, die kumuliert",
   falsch:"Akut betrifft nur Versuchstiere, chronisch nur Menschen",
+  begriffe:["Dosis","Einwirkdauer","Akut","hohen Dosen","Subakut","Chronisch"],
   quelle:"VL GS 4, F. 11"
 },
 {
@@ -63,6 +69,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Oral, dermal und inhalativ",
   nah:"Oral, dermal und renal",
   falsch:"Oral, biliär und lymphatisch",
+  begriffe:["oral","Magen-Darm-Trakt","dermal","Haut","inhalativ","Lunge","okular"],
   quelle:"VL GS 4, F. 14"
 },
 {
@@ -72,6 +79,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Lipophile Stoffe müssen über Phase I und II wasserlöslich gemacht werden, hydrophile werden meist direkt über die Niere ausgeschieden",
   nah:"Hydrophile Stoffe müssen über Phase I und II fettlöslich gemacht werden, lipophile werden meist direkt über die Niere ausgeschieden",
   falsch:"Beide werden unverändert über die Lunge ausgeatmet",
+  begriffe:["Transporter","Phase I","Phase II"],
   quelle:"VL GS 4, F. 12, 15, 17, 20–24"
 },
 {
@@ -81,6 +89,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Phase I: Oxidation, Reduktion und Hydrolyse (Modifizierung). Phase II: Konjugation, z. B. an Glucuronsäure",
   nah:"Phase I: Konjugation, z. B. an Glucuronsäure. Phase II: Oxidation, Reduktion und Hydrolyse",
   falsch:"Phase I: Aufnahme über die Haut. Phase II: Ausscheidung über die Lunge",
+  begriffe:["Phase I (Modifizierung)","Oxidation","Reduktion","Hydrolyse","Phase II (Konjugation)","Glutathion","Glucuronsäure","Sulfat"],
   quelle:"VL GS 4, F. 20–24"
 },
 {
@@ -90,6 +99,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Dass bei der Verstoffwechslung giftigere Metaboliten entstehen als der Ausgangsstoff",
   nah:"Dass sich ein lipophiler Stoff ohne Verstoffwechslung im Fettgewebe anreichert",
   falsch:"Dass ein Gift durch Konjugation vollständig unschädlich gemacht wird",
+  begriffe:["giftige Metaboliten","Giftung","Beispiel Benzol"],
   quelle:"VL GS 4, F. 18–19"
 },
 
@@ -101,6 +111,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Einzeldosis oder mehrere Dosen innerhalb von 24 h oral/dermal bzw. 4 Stunden Einatmen; differenziert nach Expositionsweg",
   nah:"Einzeldosis oder mehrere Dosen innerhalb von 4 h oral/dermal bzw. 24 Stunden Einatmen; differenziert nach Expositionsweg",
   falsch:"Täglich wiederholte Verabreichung über mindestens 12 Monate",
+  begriffe:["akute Toxizität","Einzeldosis","Expositionsweg","4 Stunden|vier Stunden"],
   quelle:"VL GS 4, F. 28"
 },
 {
@@ -110,6 +121,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Vier Kategorien anhand von LD<sub>50</sub>/LC<sub>50</sub> bzw. dem ATE",
   nah:"Zwei Kategorien anhand von LD<sub>50</sub>/LC<sub>50</sub> bzw. dem ATE",
   falsch:"Fünf Kategorien anhand des Flammpunkts",
+  begriffe:["vier Toxizitätskategorien","Reinstoffen","Gemischen"],
   quelle:"VL GS 4, F. 29–31"
 },
 {
@@ -119,6 +131,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Kategorie 1 bis 3 mit GHS06 und „Gefahr“, Kategorie 4 mit GHS07 und „Achtung“",
   nah:"Kategorie 1 und 2 mit GHS06 und „Gefahr“, Kategorie 3 und 4 mit GHS07 und „Achtung“",
   falsch:"Alle vier Kategorien mit GHS08 Gesundheitsgefahr und „Gefahr“",
+  begriffe:["Kategorie 1 bis 3","GHS06 (Totenkopf)","„Gefahr“","Kategorie 4","GHS07 (Ausrufezeichen)"],
   quelle:"VL GS 4, F. 29–31"
 },
 {
@@ -128,6 +141,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Wiederholte tägliche Verabreichung über mindestens 12 Monate; Gefahrenklasse STOT RE",
   nah:"Wiederholte tägliche Verabreichung über mindestens 12 Wochen; Gefahrenklasse STOT RE",
   falsch:"Einmalige Verabreichung einer hohen Dosis; Gefahrenklasse STOT SE",
+  begriffe:["chronische Toxizität","wiederholter täglicher Verabreichung"],
   quelle:"VL GS 4, F. 32–33"
 },
 {
@@ -137,6 +151,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Kategorie 1 nachgewiesen toxisch („Gefahr“, H372), Kategorie 2 vermutlich toxisch („Achtung“, H373); beide GHS08",
   nah:"Kategorie 1 vermutlich toxisch („Achtung“, H373), Kategorie 2 nachgewiesen toxisch („Gefahr“, H372); beide GHS08",
   falsch:"Kategorie 1 und 2 tragen beide GHS06 Totenkopf und den Satz H300",
+  begriffe:["Kategorie 1","„Gefahr“","Kategorie 2","GHS08 (Gesundheitsgefahr)"],
   quelle:"VL GS 4, F. 34–36"
 },
 {
@@ -146,6 +161,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Alanin unpolar, Serin polar/neutral, Lysin basisch",
   nah:"Alanin unpolar, Serin basisch, Lysin polar/neutral",
   falsch:"Alle drei reagieren sauer, da sie eine Carboxylgruppe tragen",
+  begriffe:["Alanin","Serin","Lysin"],
   quelle:"VL GS 4, F. 46–47"
 },
 {
@@ -155,6 +171,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Aminosäuren über Peptidbindungen; Primär-, Sekundär-, Tertiär- und Quartärstruktur",
   nah:"Aminosäuren über Wasserstoffbrücken; Primär-, Sekundär-, Tertiär- und Quartärstruktur",
   falsch:"Nukleotide über Phosphodiesterbindungen; Einzel- und Doppelstrang",
+  begriffe:["Protein","Makromolekül","Aminosäuren","Peptidbindungen","20 proteinogene","Primärstruktur","Sekundärstruktur","Tertiärstruktur"],
   quelle:"VL GS 4, F. 45–48"
 },
 {
@@ -164,6 +181,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ein makromolekularer Katalysator, der die Aktivierungsenergie senkt und nach dem Schlüssel-Schloss-Prinzip arbeitet",
   nah:"Ein makromolekularer Katalysator, der die Lage des chemischen Gleichgewichts verschiebt",
   falsch:"Ein Hormon, das Signale zwischen Organen überträgt",
+  begriffe:["Makromolekülen","Katalysator","Proteine","Ribosomen","verringern die Aktivierungsenergie","aktives Zentrum","Schlüssel-Schloss-Prinzip","Enzym-Substrat-Komplex"],
   quelle:"VL GS 4, F. 44, 49–53"
 },
 
@@ -175,6 +193,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Systemische Gase wirken entfernt vom Eingangspunkt, lokal schädigende nur an der betroffenen Körperpartie",
   nah:"Systemische Gase wirken nur an der betroffenen Körperpartie, lokal schädigende entfernt vom Eingangspunkt",
   falsch:"Systemische Gase wirken sofort, lokal schädigende immer erst nach Tagen",
+  begriffe:["vom Eingangspunkt entfernten Ort","lokal schädigend","unmittelbar betroffenen Körperpartien","Latenzzeit","verdrängen den Luftsauerstoff"],
   quelle:"VL GS 5, F. 2, 22, 53–54"
 },
 {
@@ -184,6 +203,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Je höher die Wasserlöslichkeit, desto schneller die Aufnahme und desto weiter oben der Angriffspunkt",
   nah:"Je höher die Wasserlöslichkeit, desto langsamer die Aufnahme und desto tiefer der Angriffspunkt",
   falsch:"Die Wasserlöslichkeit hat keinen Einfluss, entscheidend ist allein die Molmasse",
+  begriffe:["Hohe","weiter oben","Mittlere","Geringe","Schmerzreiz","Phosgen"],
   quelle:"VL GS 5, F. 22–25, 43, 47–48"
 },
 {
@@ -193,6 +213,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ammoniak obere Atemwege, Chlor Bronchien, Phosgen Alveolen",
   nah:"Phosgen obere Atemwege, Chlor Bronchien, Ammoniak Alveolen",
   falsch:"Alle drei wirken ausschließlich auf die Augenbindehaut",
+  begriffe:["Ammoniak","Chlor","Phosgen"],
   quelle:"VL GS 5, F. 22–25"
 },
 {
@@ -202,6 +223,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"CO bindet 300-fach stärker als Sauerstoff an das Hämoglobin; Therapie ist hyperbarer Sauerstoff",
   nah:"CO bindet 30-fach stärker als Sauerstoff an das Hämoglobin; Therapie ist hyperbarer Sauerstoff",
   falsch:"CO verätzt die Lungenbläschen; Therapie ist die Gabe von Calcium-Gluconat",
+  begriffe:["Hämoglobin","Eisen(II)-Komplex","300-fach höhere Affinität","50 % des Hämoglobins","Gewebehypoxie","giftfreie Atmosphäre","hyperbarer Sauerstoff"],
   quelle:"VL GS 5, F. 3–7, 12"
 },
 {
@@ -211,6 +233,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Aus C- und N-haltigen Stoffen wie Wolle, Nylon oder Polyurethan; systemisch wirkend, Antidot Hydroxycobalamin",
   nah:"Aus C- und Cl-haltigen Stoffen wie PVC; systemisch wirkend, Antidot Hydroxycobalamin",
   falsch:"Nur aus reinem Kohlenstoff wie Grillkohle; es wirkt rein lokal reizend",
+  begriffe:["Kohlenstoff","Stickstoff","leicht flüchtige Flüssigkeit","Bittermandeln","Rotfärbung der Haut","Hydroxycobalamin","Natriumthiosulfat"],
   quelle:"VL GS 5, F. 8–14"
 },
 {
@@ -220,6 +243,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Ab 100–150 ppm betäubt es die Geruchsrezeptoren und ist nicht mehr wahrnehmbar, ab ca. 1000 ppm wirkt es tödlich",
   nah:"Ab 100–150 ppm riecht es besonders streng und warnt dadurch, ab ca. 1000 ppm wirkt es tödlich",
   falsch:"Es ist völlig geruchlos und nicht brennbar",
+  begriffe:["faulen Eiern","Tückisch","lokal reizend","100 % befeuchtetem Sauerstoff","4-DMAP"],
   quelle:"VL GS 5, F. 15–21"
 },
 {
@@ -229,6 +253,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Es dringt tief ins Gewebe ein und bindet Calcium und Magnesium; Gegenmittel ist Calcium-Gluconat",
   nah:"Es dringt tief ins Gewebe ein und bindet Kalium und Natrium; Gegenmittel ist Calcium-Gluconat",
   falsch:"Es wirkt nur oberflächlich auf der Haut; es genügt, die Stelle trocken abzureiben",
+  begriffe:["extrem korrosiv","systemisch hochgiftig","LiPF6","undissoziierte HF-Molekül","H+-Ion","Fluorid-Anion F−","Calcium","Magnesium"],
   quelle:"VL GS 5, F. 27–32; VL GS 2, F. 4, 8"
 },
 {
@@ -238,6 +263,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Zum Beispiel CO aus allen C-haltigen Stoffen (systemisch), HCN aus Wolle und Nylon (systemisch), HCl aus PVC (reizend)",
   nah:"Zum Beispiel CO aus allen C-haltigen Stoffen (reizend), HCN aus Wolle und Nylon (reizend), HCl aus PVC (systemisch)",
   falsch:"Zum Beispiel Stickstoff aus der Luft, Argon aus Glühlampen und Helium aus Ballons",
+  begriffe:["Kohlenstoffmonoxid|CO","Cyanwasserstoff|HCN|Blausäure","Chlorwasserstoff|HCl","Schwefeldioxid|SO2","Phosgen","Isocyanate","systemisch","reizend"],
   quelle:"VL GS 5, F. 50–52"
 }
 

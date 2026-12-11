@@ -9,6 +9,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"FwDV 3 und die vfdb-Richtlinie 06-01",
   nah:"FwDV 100 und die vfdb-Richtlinie 06-01",
   falsch:"FwDV 500 und die DIN 14011",
+  begriffe:["FwDV 3"],
   quelle:"VL TR, F. 3, 33, 39"
 },
 {
@@ -18,6 +19,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Golden Period fordert „so kurz wie möglich“ ohne festen Zeitwert, die Golden Hour nennt starre 60 Minuten",
   nah:"Die Golden Period nennt starre 60 Minuten, die Golden Hour fordert nur „so kurz wie möglich“",
   falsch:"Beide bezeichnen dasselbe und sind wissenschaftlich einwandfrei belegt",
+  begriffe:["Golden Period of Trauma","definitiven medizinischen Versorgung","Golden Hour of Shock","Unterschied"],
   quelle:"VL TR, F. 4–6"
 },
 {
@@ -27,6 +29,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Sofortrettung bei unmittelbarer Gefahr oder medizinischer Indikation, schnelle zeitkontrollierte Rettung als Regelfall",
   nah:"Sofortrettung als Regelfall, schnelle zeitkontrollierte Rettung nur bei unmittelbarer Gefahr",
   falsch:"Achsengerechte Rettung und Crashrettung, je nach Fahrzeugtyp",
+  begriffe:["Regelfall","Tolerierung weiterer Schädigung","Zeitfenster"],
   quelle:"VL TR, F. 15–18; vfdb Kap. 2.9"
 },
 {
@@ -36,6 +39,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Mindestens 14 Funktionen der Feuerwehr und 4 des Rettungsdienstes",
   nah:"Mindestens 10 Funktionen der Feuerwehr und 6 des Rettungsdienstes",
   falsch:"Eine Gruppe mit 9 Funktionen genügt in jedem Fall",
+  begriffe:["Führungstrupp","Staffel","zwei hydraulische Rettungssätze"],
   quelle:"VL TR, F. 23–24, 27"
 },
 {
@@ -45,6 +49,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Erkunden, sichern, deaktivieren, Ersteindruck, Vitalfunktionen sichern, Rettungsmodus festlegen, Durchführung",
   nah:"Erkunden, Rettungsmodus festlegen, sichern, deaktivieren, Ersteindruck, Vitalfunktionen sichern, Durchführung",
   falsch:"Sofort die Einklemmung beseitigen und danach erkunden",
+  begriffe:["Rettungsmodus festlegen"],
   quelle:"VL TR, F. 37–38"
 },
 {
@@ -54,6 +59,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Unter anderem Lage und Stabilität des Fahrzeugs, Art der Einklemmung, Antriebsart und das Rettungsdatenblatt",
   nah:"Unter anderem Lage und Stabilität des Fahrzeugs, Art der Einklemmung und der Wiederbeschaffungswert des Fahrzeugs",
   falsch:"Ausschließlich die Anzahl der Verletzten",
+  begriffe:["Antriebsart","Rettungsdatenblatt"],
   quelle:"VL TR, F. 39–42; vfdb Kap. 4.3"
 },
 {
@@ -63,6 +69,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Gefahrenstelle, Arbeitsbereich (ca. 5 m), Absperrbereich (ca. 10 m) sowie Geräte- und Schrottablage",
   nah:"Gefahrenstelle, Arbeitsbereich (ca. 10 m), Absperrbereich (ca. 50 m) sowie Geräte- und Schrottablage",
   falsch:"Gefahrenbereich, Absperrbereich und Dekon-Platz nach FwDV 500",
+  begriffe:["Gefahrenstelle","Arbeitsbereich","Absperrbereich","Ablagefläche für Einsatzmittel","Ablagefläche für entfernte Gegenstände"],
   quelle:"VL TR, F. 19–20, 45–54; vfdb Kap. 4.5; FwDV 3"
 },
 
@@ -74,6 +81,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Zeit erfassen, Rettungsmodus früh gemeinsam festlegen, genug Kräfte früh alarmieren und parallel arbeiten",
   nah:"Zeit erfassen, den Rettungsmodus erst nach Abschluss der technischen Maßnahmen festlegen und sequenziell arbeiten",
   falsch:"Nach einem festen technischen Schema arbeiten, unabhängig vom Patienten",
+  begriffe:["Rettungsmodus früh","Rettungshubschrauber"],
   quelle:"VL TR, F. 4–6, 23, 43–44, 102, 114"
 },
 {
@@ -83,6 +91,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Weil die Rettung patientengerecht sein muss und sich Zustand, Fahrzeug und Einsatzstelle jedes Mal unterscheiden",
   nah:"Weil die vfdb-Richtlinie kein Schema vorgibt und daher jede Feuerwehr frei entscheiden darf",
   falsch:"Weil die Reihenfolge der technischen Schritte rechtlich nicht geregelt werden darf",
+  begriffe:["patientengerechte Rettung","Rettungsmodus"],
   quelle:"VL TR, F. 15–18, 25, 39–42"
 },
 {
@@ -92,6 +101,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Damit Modus und Zeitfenster gemeinsam gelten, der Patient geschützt ist und beide Seiten parallel arbeiten können",
   nah:"Damit die Feuerwehr die medizinische Versorgung übernehmen kann, wenn der Rettungsdienst noch nicht da ist",
   falsch:"Nur aus Gründen der Dokumentation und Abrechnung",
+  begriffe:["Rettungsmodus","Zugang","Platz"],
   quelle:"VL TR, F. 15, 25–26, 43, 46, 113; vfdb Kap. 4.4"
 },
 {
@@ -101,6 +111,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Maximaldruck ausnutzen, nah am Drehpunkt und rechtwinklig schneiden, Gerät umsetzen, Öffnungsweite ausnutzen",
   nah:"Mit halbem Druck arbeiten, an der Messerspitze und schräg schneiden, das Gerät möglichst nicht umsetzen",
   falsch:"Zuerst alle Leitungen und Kabelbäume durchtrennen, dann schneiden",
+  begriffe:["Maximaldruck ausnutzen","Nah am Drehpunkt","Rechtwinklig","Öffnungsweite","Hublänge ausnutzen"],
   quelle:"VL TR, F. 52, 62–82, 118–124"
 },
 {
@@ -110,6 +121,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Seiten- und Kopfairbag 30 cm, Fahrerairbag 60 cm, Beifahrerairbag 90 cm",
   nah:"Seiten- und Kopfairbag 60 cm, Fahrerairbag 30 cm, Beifahrerairbag 90 cm",
   falsch:"Ein Abstand ist nicht erforderlich, sobald die Zündung ausgeschaltet ist",
+  begriffe:["Seiten","Kopfairbag","Fahrerairbag","Beifahrerairbag"],
   quelle:"VL TR, F. 62–82, 118–124"
 },
 
@@ -121,6 +133,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Einleitung, Hauptteil und Schlussteil – getragen von der Forschungsfrage als rotem Faden",
   nah:"Einleitung, Methodik und Ergebnisteil – getragen von der Forschungsfrage als rotem Faden",
   falsch:"Deckblatt, Inhaltsverzeichnis und Literaturverzeichnis",
+  begriffe:["Einleitung","Hauptteil","Schlussteil","Forschungsfrage"],
   quelle:"VL WA 1, F. 25–27"
 },
 {
@@ -130,6 +143,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Relevanz des Themas, konkrete Fragestellung, Aufbau und Vorgehen",
   nah:"Relevanz des Themas, Zusammenfassung der Ergebnisse, Aufbau und Vorgehen",
   falsch:"Danksagung, Abkürzungsverzeichnis und Literaturübersicht",
+  begriffe:["Begründung der Relevanz","Nennung","Erläuterung der konkreten Fragestellung","Beschreibung von Aufbau","Vorgehen"],
   quelle:"VL WA 1, F. 35"
 },
 {
@@ -139,6 +153,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Theoretische Grundlagen, ggf. eigene Untersuchung, und am Ende die kritische Diskussion",
   nah:"Theoretische Grundlagen, ggf. eigene Untersuchung, und am Ende die Zusammenfassung mit Fazit",
   falsch:"Nur eine möglichst vollständige Wiedergabe der gelesenen Literatur",
+  begriffe:["Beginn – theoretische Grundlagen","Ggf. eigene Untersuchung|Methodik","Ende – Diskussion","kritische Diskussion","wissenschaftliche Eigenleistung"],
   quelle:"VL WA 1, F. 37–40"
 },
 {
@@ -148,6 +163,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Zusammenfassung und Fazit mit Ausblick; die Zusammenfassung muss eigenständig verständlich sein (ca. 10 % der Arbeit)",
   nah:"Zusammenfassung und Fazit mit Ausblick; die Zusammenfassung darf nur mit Kenntnis der Arbeit verständlich sein",
   falsch:"Nur ein kurzer Dank an die Betreuenden und die Eidesstattliche Erklärung",
+  begriffe:["Zusammenfassung der Ergebnisse","Fazit mit Ausblick","eigenständig verständlich"],
   quelle:"VL WA 1, F. 42–43"
 },
 {
@@ -157,6 +173,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Eigene Quellen sowie fremde Quellen als Primär-, Sekundär- und Tertiärquellen",
   nah:"Eigene Quellen sowie fremde Quellen als Primär-, Sekundär- und Quartärquellen",
   falsch:"Gedruckte und digitale Quellen",
+  begriffe:["Eigene Quellen","Fremde Quellen","Primärquellen","Sekundärquellen","Tertiärquellen","wissenschaftliche Fachliteratur"],
   quelle:"VL WA 2, F. 62–63"
 },
 {
@@ -166,6 +183,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Veröffentlichung, Identifizierbarkeit und Kontrollierbarkeit",
   nah:"Veröffentlichung, Identifizierbarkeit und Aktualität der letzten fünf Jahre",
   falsch:"Sie muss kostenlos im Internet verfügbar sein",
+  begriffe:["Veröffentlichung","Identifizierbarkeit","Kontrollierbarkeit","Zitierwürdigkeit","Peer-Review"],
   quelle:"VL WA 2, F. 63–64"
 },
 {
@@ -175,6 +193,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Z. B. Google Scholar, DNB, SciFinder und E-Libraries; zu vermeiden sind Wikipedia und Publikumsliteratur",
   nah:"Z. B. Google Scholar, DNB und Wikipedia; zu vermeiden sind nur allgemeine Internetseiten",
   falsch:"Ausschließlich die Suchmaschine des eigenen Lehrstuhls",
+  begriffe:["Google Scholar","Deutsche Nationalbibliothek|DNB","Open Access","ScienceDirect","SpringerLink","Wikipedia","Publikumsliteratur"],
   quelle:"VL WA 2, F. 65–73"
 },
 
@@ -186,6 +205,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Getrennt fortlaufend nummeriert; Abbildungen mit Unterschrift, Tabellen mit Überschrift, jeweils mit Quelle und Bezug im Text",
   nah:"Gemeinsam fortlaufend nummeriert; Abbildungen mit Überschrift, Tabellen mit Unterschrift",
   falsch:"Eine Nummerierung ist nicht nötig, solange die Quelle im Literaturverzeichnis steht",
+  begriffe:["Abbildungen","Bildunterschrift","Tabellen","Tabellenüberschrift","Quelle angeben","Bezug"],
   quelle:"VL WA 1, F. 49–50, 61–65"
 },
 {
@@ -195,6 +215,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Passiv schreiben, neutral formulieren, Umgangssprache meiden und keine unbelegten Behauptungen aufstellen",
   nah:"In der ersten Person schreiben, dafür aber neutral formulieren und alles belegen",
   falsch:"Möglichst viele eigene Erfahrungen und Meinungen einbringen",
+  begriffe:["Passiv","Umgangssprache","Wiederholungen","Formeleditor"],
   quelle:"VL WA 1, F. 51–66"
 },
 {
@@ -204,6 +225,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Alles, was nicht selbst stammt: Definitionen, fremde Ergebnisse und Zahlen, Abbildungen, Normen und übernommene Gedanken",
   nah:"Nur wörtliche Übernahmen aus fremden Texten, sinngemäße nicht",
   falsch:"Nur eigene Messergebnisse und eigene Abbildungen",
+  begriffe:["Definitionen","Fachbegriffe","Forschungsergebnisse","Statistiken","Tabellen","Abbildungen","Gesetze","Normen"],
   quelle:"VL WA 2, F. 4–5"
 },
 {
@@ -213,6 +235,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Eigene Gedanken, eigene Ergebnisse, eigene Abbildungen und Allgemeinwissen",
   nah:"Eigene Gedanken, eigene Ergebnisse, eigene Abbildungen und Definitionen aus Normen",
   falsch:"Alles, was man im Internet frei zugänglich findet",
+  begriffe:["Allgemeinwissen"],
   quelle:"VL WA 2, F. 6–9"
 },
 {
@@ -222,6 +245,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Direkt: wortgetreu in Anführungszeichen mit Seitenzahl. Indirekt: sinngemäß in eigenen Worten ohne Anführungszeichen",
   nah:"Direkt: sinngemäß in eigenen Worten mit Seitenzahl. Indirekt: wortgetreu in Anführungszeichen",
   falsch:"Direkte Zitate brauchen keine Quellenangabe, indirekte schon",
+  begriffe:["Anführungszeichen","mit Seitenzahl"],
   quelle:"VL WA 2, F. 10–14"
 },
 {
@@ -231,6 +255,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Die Arbeit ist ausführlich und zum Nachlesen, der Vortrag konzentriert, verständlich und nicht zurückblätterbar",
   nah:"Der Vortrag ist ausführlich und zum Nachlesen, die Arbeit konzentriert und verständlich",
   falsch:"Es gibt keine Unterschiede, der Vortrag ist die vorgelesene Arbeit",
+  begriffe:["ausführlich","konzentriert","zentrale Aussagen","zurückblättern","verständliche Darstellung","Visualisierung"],
   quelle:"VL WA 3, F. 4"
 },
 {
@@ -240,6 +265,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Einstieg, Fragestellung, Methodik, Ergebnisse, Diskussion, Fazit und Ausblick",
   nah:"Fragestellung, Einstieg, Ergebnisse, Methodik, Fazit, Diskussion und Ausblick",
   falsch:"Möglichst ausführliche Grundlagen, danach kurz die Ergebnisse",
+  begriffe:["Einstieg","Fragestellung","Methodik","Ergebnisse","Diskussion","Fazit","Ausblick"],
   quelle:"VL WA 3, F. 5–14"
 },
 {
@@ -249,6 +275,7 @@ window.FRAGEN = (window.FRAGEN || []).concat([
   kurz:"Inhalt, Stimme und Körpersprache",
   nah:"Inhalt, Foliengestaltung und Körpersprache",
   falsch:"Länge, Lautstärke und Anzahl der Folien",
+  begriffe:["Inhalt","Stimme","Pausen","Körpersprache","Blickkontakt"],
   quelle:"VL WA 3, F. 16–23"
 }
 
