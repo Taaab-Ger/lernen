@@ -7,7 +7,7 @@
    übernächsten Start sichtbar – oder sofort, wenn man VERSION erhöht.
 ------------------------------------------------------------------ */
 
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE = "lernprogramm-" + VERSION;
 
 var DATEIEN = [

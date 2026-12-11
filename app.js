@@ -615,9 +615,19 @@
   // Für Tests und zum Nachrechnen von aussen zugänglich
   window.SPRACHE = { normalisieren: sprNorm, bewerten: sprBewerten, trifft: sprBegriffTrifft };
 
-  /* ---------- Spracherkennung (Web Speech API) ---------- */
+  /* ---------- Spracherkennung (Web Speech API) ----------
+     Jede Aufnahme bekommt eine eigene Nummer. Alle Ereignisse tragen die Nummer
+     ihrer Aufnahme und werden verworfen, sobald eine neue begonnen hat - sonst
+     reisst ein verspätetes "onend" der vorigen Frage die nächste Aufnahme ab.
+     Neu gestartet wird nie von selbst: iOS lässt start() nur direkt auf einen
+     Fingertipp hin zu.                                                        */
   var SprachKlasse = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var erkenner = null, hoertZu = false, mitschrift = "", neustarts = 0;
+  var erkenner = null, hoertZu = false, mitschrift = "", sitzung = 0, beendeUhr = null;
+
+  // Safari auf dem iPhone beendet eine Daueraufnahme ohnehin bei der ersten
+  // Sprechpause und liefert im continuous-Betrieb oft gar kein Ergebnis.
+  var istIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function spracheMoeglich() { return !!SprachKlasse; }
 
@@ -633,18 +643,17 @@
     hoeheAngleichen();
   }
 
-  function mikroStarten() {
-    if (!SprachKlasse || hoertZu) return;
-    mitschrift = ""; neustarts = 0;
-    mitschriftZeigen("");
-    $("sprechen-hinweis").textContent = "";
-    erkenner = new SprachKlasse();
-    erkenner.lang = "de-DE";
-    erkenner.continuous = true;
-    erkenner.interimResults = true;
-    erkenner.maxAlternatives = 1;
+  // Baut eine Erkennung für genau eine Aufnahme. "meine" ist deren Nummer;
+  // sobald sitzung weitergezählt hat, sind ihre Ereignisse hinfällig.
+  function erkennerBauen(meine) {
+    var r = new SprachKlasse();
+    r.lang = "de-DE";
+    r.continuous = !istIOS;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
 
-    erkenner.onresult = function (e) {
+    r.onresult = function (e) {
+      if (meine !== sitzung) return;
       var vorlaeufig = "";
       for (var i = e.resultIndex; i < e.results.length; i++) {
         var stueck = e.results[i][0].transcript;
@@ -654,50 +663,96 @@
       mitschriftZeigen(mitschrift + vorlaeufig);
     };
 
-    erkenner.onerror = function (e) {
+    r.onerror = function (e) {
+      if (meine !== sitzung) return;
+      var art = e && e.error;
+      if (art === "aborted") return;              // das waren wir selbst
       hoertZu = false;
       mikroAnzeige(false);
       var meldung = "Die Spracherkennung hat nicht geantwortet. Bitte noch einmal.";
-      if (e && (e.error === "not-allowed" || e.error === "service-not-allowed"))
+      if (art === "not-allowed" || art === "service-not-allowed")
         meldung = "Kein Zugriff auf das Mikrofon. Bitte in den Einstellungen für diese Seite erlauben.";
-      else if (e && e.error === "no-speech") meldung = "Nichts gehört – bitte noch einmal.";
-      else if (e && e.error === "network")
+      else if (art === "no-speech") meldung = "Nichts gehört – bitte noch einmal.";
+      else if (art === "network")
         meldung = "Die Spracherkennung braucht Internet – offline lässt sie sich nicht nutzen.";
-      else if (e && e.error === "audio-capture") meldung = "Kein Mikrofon gefunden.";
+      else if (art === "audio-capture") meldung = "Kein Mikrofon gefunden.";
       $("sprechen-hinweis").textContent = meldung;
     };
 
-    erkenner.onend = function () {
-      // Manche Browser beenden nach einer Sprechpause von selbst
-      if (hoertZu && neustarts < 2) {
-        neustarts++;
-        try { erkenner.start(); return; } catch (x) { /* weiter unten auswerten */ }
-      }
-      if (hoertZu) { hoertZu = false; mikroAnzeige(false); sprachAuswerten(); }
+    // Ende der Aufnahme - entweder weil wir gestoppt haben oder weil der
+    // Browser bei einer Sprechpause von selbst aufhört. Beides wird bewertet,
+    // damit die zuletzt erkannten Worte noch mitzählen.
+    r.onend = function () {
+      if (meine !== sitzung || !hoertZu) return;
+      hoertZu = false;
+      mikroAnzeige(false);
+      sprachAuswerten();
     };
 
-    try { erkenner.start(); } catch (x) {
-      $("sprechen-hinweis").textContent = "Die Spracherkennung ließ sich nicht starten.";
-      return;
+    return r;
+  }
+
+  function starteAufnahme(r) { try { r.start(); return true; } catch (x) { return false; } }
+
+  // Laufende Aufnahme entwerten, Mikrofon freigeben, Ereignisse abhängen
+  function sitzungVerwerfen() {
+    sitzung++;
+    hoertZu = false;
+    if (beendeUhr) { clearTimeout(beendeUhr); beendeUhr = null; }
+    if (erkenner) {
+      try { erkenner.abort(); } catch (x) {}
+      erkenner = null;
+    }
+  }
+
+  function mikroStarten() {
+    if (!SprachKlasse || hoertZu) return;
+    sitzungVerwerfen();                           // Reste der vorigen Frage beseitigen
+    var meine = sitzung;
+    mitschrift = "";
+    mitschriftZeigen("");
+    $("sprechen-hinweis").textContent = "";
+
+    erkenner = erkennerBauen(meine);
+    if (!starteAufnahme(erkenner)) {
+      // Die Instanz hing noch in der vorigen Aufnahme: frische nehmen, aber
+      // im selben Fingertipp - sonst verweigert iOS den Start.
+      try { erkenner.abort(); } catch (x) {}
+      erkenner = erkennerBauen(meine);
+      if (!starteAufnahme(erkenner)) {
+        erkenner = null;
+        $("sprechen-hinweis").textContent =
+          "Die Aufnahme ließ sich nicht starten. Bitte noch einmal antippen.";
+        return;
+      }
     }
     hoertZu = true;
     mikroAnzeige(true);
   }
 
   function mikroBeenden() {
-    if (!hoertZu) return;
-    hoertZu = false;
+    if (!hoertZu || !erkenner) return;
+    var meine = sitzung;
+    mikroAnzeige(false);                          // Punkt hört sofort auf zu pulsen
     try { erkenner.stop(); } catch (x) {}
-    mikroAnzeige(false);
-    sprachAuswerten();
+    // Ausgewertet wird in onend, damit ein letztes Ergebnis noch ankommt.
+    // Bleibt onend aus, springt nach kurzer Frist diese Notbremse ein.
+    if (beendeUhr) clearTimeout(beendeUhr);
+    beendeUhr = setTimeout(function () {
+      beendeUhr = null;
+      if (meine === sitzung && hoertZu) {
+        hoertZu = false;
+        mikroAnzeige(false);
+        sprachAuswerten();
+      }
+    }, 1500);
   }
 
   // Erkennung wegwerfen, ohne zu bewerten (Kartenwechsel, Abbruch)
   function mikroAbbrechen() {
-    if (!hoertZu) return;
-    hoertZu = false;
-    try { erkenner.abort(); } catch (x) {}
-    mikroAnzeige(false);
+    var liefNoch = hoertZu;
+    sitzungVerwerfen();
+    if (liefNoch) mikroAnzeige(false);
   }
 
   function sprachAuswerten() {
