@@ -1,0 +1,20 @@
+{
+  "name": "Lernprogramm Seminar 2. Semester",
+  "short_name": "Lernprogramm",
+  "description": "Lernkarten und Multiple Choice zu den Übungsblättern des Seminars – mit Leitner-Wiederholung.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./Lernprogramm.html",
+  "scope": "./",
+  "id": "/lernprogramm-seminar-2",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f4",
+  "theme_color": "#2f6f3e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

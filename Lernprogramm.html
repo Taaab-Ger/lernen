@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernprogramm – Seminar 2. Semester</title>
+
+<!-- Als App auf dem Startbildschirm (PWA) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6f3e">
+<meta name="description" content="Lernkarten und Multiple Choice zu den Übungsblättern des Seminars.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lernprogramm">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-inner">
+    <div class="marke">Lernprogramm</div>
+    <div class="untertitel">Seminar Mathematisch-naturwissenschaftliche und feuerwehrwissenschaftliche Grundlagen B</div>
+  </div>
+</header>
+
+<main id="buehne">
+
+  <!-- ============ STARTBILDSCHIRM ============ -->
+  <section id="start" class="karte-flaeche">
+    <h1>Was möchtest du üben?</h1>
+
+    <div class="block">
+      <h2>1. Modus</h2>
+      <div class="modus-wahl">
+        <button class="modus" data-modus="karten" aria-pressed="true">
+          <span class="modus-icon" aria-hidden="true">🗂️</span>
+          <span class="modus-name">Lernkarten</span>
+          <span class="modus-text">Frage ansehen, selbst beantworten, umdrehen und mit der Musterlösung vergleichen.</span>
+        </button>
+        <button class="modus" data-modus="mc" aria-pressed="false">
+          <span class="modus-icon" aria-hidden="true">✓</span>
+          <span class="modus-name">Multiple Choice</span>
+          <span class="modus-text">Drei Antworten zur Auswahl, davon genau eine richtig. Sofortige Rückmeldung.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>2. Themen</h2>
+      <div class="themen-kopf">
+        <button class="mini" id="alle-an">Alle auswählen</button>
+        <button class="mini" id="alle-aus">Alle abwählen</button>
+      </div>
+      <div id="themen" class="themen"></div>
+    </div>
+
+    <div class="block">
+      <h2>3. Lernstrategie</h2>
+      <div class="strategie-wahl">
+        <button class="strategie" data-strategie="klug" aria-pressed="true">
+          <span class="modus-icon" aria-hidden="true">🎯</span>
+          <span class="modus-name">Intelligent wiederholen</span>
+          <span class="modus-text">Das Programm merkt sich jede Antwort. Was du oft falsch hattest, kommt häufiger und früher wieder; was sitzt, nur noch selten.</span>
+        </button>
+        <button class="strategie" data-strategie="zufall" aria-pressed="false">
+          <span class="modus-icon" aria-hidden="true">🎲</span>
+          <span class="modus-name">Einfach durchmischen</span>
+          <span class="modus-text">Alle gewählten Fragen in zufälliger Reihenfolge, ohne Rücksicht auf den Lernstand. Der Lernstand wird trotzdem mitgeschrieben.</span>
+        </button>
+      </div>
+
+      <div class="lernstand">
+        <div class="faecher" id="faecher"></div>
+        <p class="faecher-hinweis" id="faecher-hinweis"></p>
+
+        <div class="termin">
+          <label class="feld">
+            <span>Prüfungstermin</span>
+            <input type="date" id="pruefung" value="2027-02-03">
+          </label>
+          <p class="termin-hinweis" id="pruefung-hinweis"></p>
+        </div>
+
+        <button class="mini" id="zuruecksetzen">Lernstand zurücksetzen</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>4. Umfang</h2>
+      <div class="umfang">
+        <label class="feld">
+          <span>Anzahl Fragen</span>
+          <select id="anzahl">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="0">alle</option>
+          </select>
+        </label>
+        <label class="schalter">
+          <input type="checkbox" id="mischen" checked>
+          <span>Reihenfolge mischen</span>
+        </label>
+      </div>
+    </div>
+
+    <p id="start-hinweis" class="hinweis-zeile"></p>
+    <button id="los" class="haupt">Üben starten</button>
+  </section>
+
+  <!-- ============ LERNEINHEIT ============ -->
+  <section id="lauf" class="versteckt">
+    <div class="leiste">
+      <button id="abbrechen" class="mini">← Zurück</button>
+      <div class="fortschritt-huelle"><div id="fortschritt"></div></div>
+      <div class="zaehler"><span id="zaehler">1 / 20</span></div>
+    </div>
+
+    <div class="punkte-zeile">
+      <span class="punkt gut" id="p-gut">0 richtig</span>
+      <span class="punkt schlecht" id="p-schlecht">0 falsch</span>
+      <span class="punkt thema" id="p-thema"></span>
+      <span class="punkt fach" id="p-fach"></span>
+    </div>
+
+    <!-- Lernkarte -->
+    <div id="karte-modus" class="versteckt">
+      <div class="karte" id="karte">
+        <div class="karte-inhalt">
+          <div class="karte-seite" id="karte-vorn">
+            <div class="karte-label">Frage</div>
+            <div class="karte-text" id="frage-vorn"></div>
+            <div class="karte-tipp">Klicken oder <kbd>Leertaste</kbd> zum Umdrehen</div>
+          </div>
+          <div class="karte-seite" id="karte-hinten">
+            <div class="karte-label">Musterlösung</div>
+            <div class="karte-frage-echo" id="frage-hinten"></div>
+            <div class="karte-text" id="antwort-hinten"></div>
+            <div class="karte-quelle" id="quelle-hinten"></div>
+          </div>
+        </div>
+      </div>
+      <div class="karten-knoepfe" id="karten-knoepfe">
+        <button class="bewerten schlecht-b" id="nochmal">Nochmal üben <kbd>1</kbd></button>
+        <button class="bewerten gut-b" id="gewusst">Gewusst <kbd>2</kbd></button>
+      </div>
+    </div>
+
+    <!-- Multiple Choice -->
+    <div id="mc-modus" class="versteckt">
+      <div class="mc-frage" id="mc-frage"></div>
+      <div class="mc-optionen" id="mc-optionen"></div>
+      <div class="mc-aufloesung versteckt" id="mc-aufloesung">
+        <div class="mc-urteil" id="mc-urteil"></div>
+        <div class="mc-erklaerung" id="mc-erklaerung"></div>
+        <div class="karte-quelle" id="mc-quelle"></div>
+      </div>
+      <button id="weiter" class="haupt versteckt">Weiter <kbd>↵</kbd></button>
+    </div>
+  </section>
+
+  <!-- ============ ERGEBNIS ============ -->
+  <section id="ergebnis" class="karte-flaeche versteckt">
+    <h1>Durchlauf beendet</h1>
+    <div class="ergebnis-ring">
+      <div class="ergebnis-zahl" id="e-prozent">0 %</div>
+      <div class="ergebnis-unter" id="e-unter">0 von 0 richtig</div>
+    </div>
+    <p class="e-lern" id="e-lern"></p>
+    <div id="e-liste" class="e-liste"></div>
+    <div class="ergebnis-knoepfe">
+      <button id="wiederholen" class="haupt">Falsche wiederholen</button>
+      <button id="neu" class="zweit">Neue Auswahl</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  Inhalte aus den Übungsblättern und Vorlesungsfolien des Seminars.
+  <span id="statistik"></span>
+</footer>
+
+<script src="fragen-raumbrand.js"></script>
+<script src="fragen-gefahrstoffe-a.js"></script>
+<script src="fragen-gefahrstoffe-b.js"></script>
+<script src="fragen-gefahrstoffe-c.js"></script>
+<script src="fragen-rettung-wissarbeiten.js"></script>
+<script src="fragen-bedarfsplanung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

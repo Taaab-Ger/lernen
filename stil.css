@@ -1,0 +1,321 @@
+:root{
+  --gruen:#2f6f3e;
+  --gruen-hell:#eaf3ec;
+  --gruen-rand:#bcd6c2;
+  --rot:#b3261e;
+  --rot-hell:#fcecea;
+  --rot-rand:#e8b9b5;
+  --text:#1a1a1a;
+  --grau:#5e6b60;
+  --linie:#d9ded9;
+  --flaeche:#ffffff;
+  --hintergrund:#f4f6f4;
+  --radius:12px;
+  --schatten:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(20,40,25,.06);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Calibri,system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:var(--hintergrund);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;   /* kein graues Blinken beim Tippen */
+  overscroll-behavior-y:contain;
+  text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;
+}
+button,.blatt,.thema-titel,.karte{touch-action:manipulation}
+.versteckt{display:none !important}
+
+/* ---------- Kopf ---------- */
+.kopf{
+  background:var(--gruen);color:#fff;padding:14px 20px;
+  /* iPhone: Inhalt nicht unter Statusleiste/Notch schieben */
+  padding-top:calc(14px + env(safe-area-inset-top));
+  padding-left:calc(20px + env(safe-area-inset-left));
+  padding-right:calc(20px + env(safe-area-inset-right));
+}
+.kopf-inner{max-width:860px;margin:0 auto}
+.marke{font-size:19px;font-weight:700;letter-spacing:.2px}
+.untertitel{font-size:12.5px;opacity:.85;margin-top:1px}
+
+main{
+  max-width:860px;margin:0 auto;padding:22px 20px 40px;
+  padding-left:calc(20px + env(safe-area-inset-left));
+  padding-right:calc(20px + env(safe-area-inset-right));
+}
+
+h1{font-size:22px;margin:0 0 20px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--grau);margin:0 0 10px;font-weight:700}
+
+.karte-flaeche{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:24px;box-shadow:var(--schatten)}
+.block{margin-bottom:26px}
+
+/* ---------- Modusauswahl ---------- */
+.modus-wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modus{
+  text-align:left;background:var(--flaeche);border:2px solid var(--linie);
+  border-radius:var(--radius);padding:16px;cursor:pointer;font:inherit;color:inherit;
+  display:block;transition:border-color .12s,background .12s;
+}
+.modus:hover{border-color:var(--gruen-rand)}
+.modus[aria-pressed="true"]{border-color:var(--gruen);background:var(--gruen-hell)}
+.modus-icon{font-size:22px;display:block;line-height:1}
+.modus-name{display:block;font-weight:700;font-size:16px;margin:8px 0 4px}
+.modus-text{display:block;font-size:13px;color:var(--grau);line-height:1.45}
+
+/* ---------- Lernstrategie ---------- */
+.strategie-wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strategie{
+  text-align:left;background:var(--flaeche);border:2px solid var(--linie);
+  border-radius:var(--radius);padding:16px;cursor:pointer;font:inherit;color:inherit;
+  display:block;transition:border-color .12s,background .12s;
+}
+.strategie:hover{border-color:var(--gruen-rand)}
+.strategie[aria-pressed="true"]{border-color:var(--gruen);background:var(--gruen-hell)}
+
+/* ---------- Leitner-Fächer ---------- */
+.lernstand{
+  margin-top:14px;border:1px solid var(--linie);border-radius:10px;
+  padding:16px 16px 14px;background:#fff;
+}
+body.ohne-lernstand .lernstand{opacity:.5}
+.faecher{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end}
+.fach{text-align:center}
+.fach-zahl{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.fach-saeule{
+  height:56px;background:#f1f1f1;border-radius:5px;
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.fach-fuell{width:100%;background:var(--gruen);border-radius:5px;min-height:3px;transition:height .25s}
+.fach.stufe-1 .fach-fuell{background:#c2451f}
+.fach.stufe-2 .fach-fuell{background:#d98324}
+.fach.stufe-3 .fach-fuell{background:#b9a227}
+.fach.stufe-4 .fach-fuell{background:#6f9340}
+.fach.stufe-5 .fach-fuell{background:var(--gruen)}
+.fach-name{font-size:12px;font-weight:600;margin-top:6px}
+.fach-sub{font-size:10.5px;color:var(--grau);line-height:1.3;margin-top:1px}
+.faecher-hinweis{font-size:13px;color:var(--grau);margin:14px 0 10px;min-height:18px}
+.termin{
+  border-top:1px solid var(--linie);margin-top:12px;padding-top:14px;
+  display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+}
+.termin .feld{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--grau);margin:0}
+.termin input[type=date]{
+  font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--linie);
+  border-radius:8px;background:#fff;color:var(--text);
+}
+.termin input[type=date]:focus{outline:2px solid var(--gruen-rand);outline-offset:1px}
+.termin-hinweis{
+  flex:1 1 230px;margin:0;font-size:13px;line-height:1.45;color:var(--gruen);
+  font-weight:600;min-height:18px;
+}
+
+/* ---------- Themen ---------- */
+.themen-kopf{display:flex;gap:8px;margin-bottom:10px}
+.themen{display:flex;flex-direction:column;gap:14px}
+.thema-gruppe{border:1px solid var(--linie);border-radius:10px;overflow:hidden}
+.thema-titel{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8faf8;
+  border-bottom:1px solid var(--linie);cursor:pointer;font-weight:700;font-size:14.5px;
+}
+.thema-titel .anzahl{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--grau)}
+.blatt-liste{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.blatt{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linie);
+  border-radius:999px;padding:4px 11px 4px 8px;font-size:13px;cursor:pointer;background:#fff;
+}
+.blatt:hover{border-color:var(--gruen-rand)}
+.blatt input{margin:0;accent-color:var(--gruen)}
+.blatt.an{background:var(--gruen-hell);border-color:var(--gruen)}
+input[type=checkbox]{accent-color:var(--gruen);width:15px;height:15px}
+
+/* ---------- Umfang ---------- */
+.umfang{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.feld{display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.feld select{
+  font:inherit;padding:7px 10px;border:1px solid var(--linie);border-radius:8px;background:#fff;
+}
+.schalter{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+
+.hinweis-zeile{font-size:13px;color:var(--grau);margin:0 0 12px;min-height:18px}
+
+/* ---------- Knöpfe ---------- */
+button{font:inherit}
+.haupt{
+  background:var(--gruen);color:#fff;border:none;border-radius:10px;
+  padding:12px 22px;font-size:15.5px;font-weight:600;cursor:pointer;
+}
+.haupt:hover{background:#275c33}
+.haupt:disabled{background:#a9bdae;cursor:not-allowed}
+.zweit{
+  background:#fff;color:var(--text);border:1px solid var(--linie);border-radius:10px;
+  padding:12px 22px;font-size:15.5px;cursor:pointer;
+}
+.zweit:hover{border-color:var(--gruen-rand)}
+.mini{
+  background:#fff;border:1px solid var(--linie);border-radius:8px;
+  padding:5px 11px;font-size:12.5px;cursor:pointer;color:var(--grau);
+}
+.mini:hover{border-color:var(--gruen-rand);color:var(--text)}
+kbd{
+  font-family:inherit;font-size:11px;background:rgba(0,0,0,.12);
+  border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px;
+}
+
+/* ---------- Laufleiste ---------- */
+.leiste{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.fortschritt-huelle{flex:1;height:7px;background:#e2e7e2;border-radius:999px;overflow:hidden}
+#fortschritt{height:100%;width:0;background:var(--gruen);border-radius:999px;transition:width .25s}
+.zaehler{font-size:13px;color:var(--grau);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+
+.punkte-zeile{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.punkt{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--linie);background:#fff}
+.punkt.gut{color:var(--gruen);border-color:var(--gruen-rand);background:var(--gruen-hell)}
+.punkt.schlecht{color:var(--rot);border-color:var(--rot-rand);background:var(--rot-hell)}
+.punkt.thema{color:var(--grau);margin-left:auto}
+.punkt.fach{color:var(--grau);font-weight:600}
+.punkt.fach.stufe-1{color:#c2451f;border-color:#eccfc5;background:#fdf3f0}
+.punkt.fach.stufe-2{color:#a8651a;border-color:#eddfc5;background:#fdf8ef}
+.punkt.fach.stufe-3{color:#8a7a14;border-color:#e8e3c0;background:#fcfaef}
+.punkt.fach.stufe-4{color:#5a7a33;border-color:#d7e3c6;background:#f6faf1}
+.punkt.fach.stufe-5{color:var(--gruen);border-color:var(--gruen-rand);background:var(--gruen-hell)}
+.punkt.fach.erneut{color:#fff;background:#c2451f;border-color:#c2451f}
+
+/* ---------- Lernkarte ---------- */
+.karte{
+  -webkit-perspective:1600px;perspective:1600px;
+  cursor:pointer;margin-bottom:16px;
+}
+.karte-inhalt{
+  position:relative;
+  -webkit-transition:-webkit-transform .5s cubic-bezier(.4,.1,.2,1);
+  transition:transform .5s cubic-bezier(.4,.1,.2,1);
+  -webkit-transform-style:preserve-3d;transform-style:preserve-3d;
+}
+.karte.um .karte-inhalt{-webkit-transform:rotateX(180deg);transform:rotateX(180deg)}
+.karte-seite{
+  background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--schatten);min-height:260px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  display:flex;flex-direction:column;
+}
+/* Kein overflow auf der Rückseite: WebKit flacht preserve-3d ab, sobald ein Kind
+   einen Scroll-Kontext aufmacht – die Rückseite stünde dann spiegelverkehrt da.
+   Die Höhe setzt hoeheAngleichen() in app.js ohnehin auf die größere der Seiten. */
+#karte-hinten{
+  position:absolute;top:0;right:0;bottom:0;left:0;inset:0;
+  -webkit-transform:rotateX(180deg);transform:rotateX(180deg);
+}
+.karte-label{
+  font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--gruen);font-weight:700;margin-bottom:12px;
+}
+.karte-text{font-size:16.5px;flex:1}
+.karte-text p{margin:0 0 9px}
+.karte-text ul,.karte-text ol{margin:6px 0 9px;padding-left:22px}
+.karte-text li{margin:3px 0}
+.karte-text table{border-collapse:collapse;margin:8px 0;font-size:14px;width:100%}
+.karte-text th,.karte-text td{border:1px solid var(--gruen-rand);padding:4px 8px;text-align:left;vertical-align:top}
+.karte-text th{background:var(--gruen-hell)}
+.karte-text .formel{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px;margin:6px 0 6px 6px}
+.karte-text .erg{font-weight:700;color:var(--gruen)}
+.karte-tipp{font-size:12.5px;color:var(--grau);margin-top:16px}
+.karte-quelle{font-size:12px;color:var(--grau);font-style:italic;margin-top:14px;border-top:1px solid var(--linie);padding-top:8px}
+.karte-frage-echo{font-size:14px;color:var(--grau);margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--linie)}
+.karte-frage-echo b{color:var(--text);font-weight:600}
+
+.karten-knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bewerten{
+  border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;border:2px solid;
+}
+.gut-b{background:var(--gruen-hell);border-color:var(--gruen);color:var(--gruen)}
+.gut-b:hover{background:#dcebe0}
+.schlecht-b{background:var(--rot-hell);border-color:var(--rot-rand);color:var(--rot)}
+.schlecht-b:hover{background:#f8dedb}
+
+/* ---------- Multiple Choice ---------- */
+.mc-frage{
+  background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);
+  padding:22px 24px;font-size:17px;box-shadow:var(--schatten);margin-bottom:16px;
+}
+.mc-optionen{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.mc-option{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--flaeche);border:2px solid var(--linie);border-radius:10px;
+  padding:14px 16px;font-size:15px;cursor:pointer;color:inherit;transition:border-color .12s,background .12s;
+}
+.mc-option:hover:not(:disabled){border-color:var(--gruen-rand);background:#fafcfa}
+.mc-option:disabled{cursor:default}
+.mc-taste{
+  flex:0 0 24px;height:24px;border-radius:6px;background:#eef1ee;color:var(--grau);
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.mc-option.richtig{border-color:var(--gruen);background:var(--gruen-hell)}
+.mc-option.richtig .mc-taste{background:var(--gruen);color:#fff}
+.mc-option.falsch{border-color:var(--rot);background:var(--rot-hell)}
+.mc-option.falsch .mc-taste{background:var(--rot);color:#fff}
+.mc-aufloesung{
+  background:var(--flaeche);border:1px solid var(--linie);border-left:4px solid var(--gruen);
+  border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px;margin-bottom:16px;
+}
+.mc-aufloesung.war-falsch{border-left-color:var(--rot)}
+.mc-urteil{font-weight:700;margin-bottom:8px;font-size:15px}
+.mc-urteil.gut{color:var(--gruen)}
+.mc-urteil.schlecht{color:var(--rot)}
+.mc-erklaerung{font-size:14.5px}
+.mc-erklaerung p{margin:0 0 8px}
+.mc-erklaerung ul,.mc-erklaerung ol{margin:6px 0 8px;padding-left:22px}
+.mc-erklaerung table{border-collapse:collapse;margin:8px 0;font-size:13.5px;width:100%}
+.mc-erklaerung th,.mc-erklaerung td{border:1px solid var(--gruen-rand);padding:4px 8px;text-align:left;vertical-align:top}
+.mc-erklaerung th{background:var(--gruen-hell)}
+.mc-erklaerung .formel{font-family:"Cambria Math",Cambria,Georgia,serif;margin:6px 0 6px 6px}
+.mc-erklaerung .erg{font-weight:700;color:var(--gruen)}
+
+/* ---------- Ergebnis ---------- */
+.ergebnis-ring{text-align:center;margin:10px 0 24px}
+.ergebnis-zahl{font-size:46px;font-weight:700;color:var(--gruen);line-height:1.1}
+.ergebnis-unter{color:var(--grau);font-size:14.5px}
+.e-lern{text-align:center;font-size:13px;color:var(--grau);margin:0 0 18px}
+.e-liste{display:flex;flex-direction:column;gap:7px;margin-bottom:24px;max-height:340px;overflow:auto}
+.e-zeile{display:flex;gap:10px;font-size:13.5px;padding:8px 11px;border-radius:8px;border:1px solid var(--linie);background:#fff}
+.e-zeile.falsch{border-color:var(--rot-rand);background:var(--rot-hell)}
+.e-zeile .e-marke{flex:0 0 16px;font-weight:700}
+.e-zeile.gut .e-marke{color:var(--gruen)}
+.e-zeile.falsch .e-marke{color:var(--rot)}
+.e-zeile .e-blatt{margin-left:auto;color:var(--grau);white-space:nowrap;font-size:12.5px}
+.ergebnis-knoepfe{display:flex;gap:12px;flex-wrap:wrap}
+
+.fuss{
+  max-width:860px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:var(--grau);
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  padding-left:calc(20px + env(safe-area-inset-left));
+  padding-right:calc(20px + env(safe-area-inset-right));
+}
+#statistik{display:block;margin-top:3px}
+
+@media (max-width:620px){
+  .modus-wahl{grid-template-columns:1fr}
+  .strategie-wahl{grid-template-columns:1fr}
+  .faecher{gap:6px}
+  .fach-sub{display:none}
+  .punkt.thema{margin-left:0}
+  /* größere Tippflächen am Handy */
+  .blatt{padding:9px 14px 9px 10px;font-size:14px}
+  .mini{padding:9px 14px;font-size:13.5px}
+  .thema-titel{padding-top:12px;padding-bottom:12px}
+  .mc-option{padding:16px}
+  .bewerten{padding:16px}
+  .haupt{width:100%;padding:15px 22px}
+  .karte{-webkit-touch-callout:none}
+  h1{font-size:20px}
+  .karten-knoepfe{grid-template-columns:1fr}
+  main{padding:16px 14px 30px}
+  .karte-flaeche{padding:18px}
+  .karte-seite{padding:20px}
+}
+
+@media print{.kopf,.fuss,.leiste,.karten-knoepfe{display:none}}
